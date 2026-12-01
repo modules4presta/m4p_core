@@ -26,8 +26,11 @@ class M4pCoreCategoryView
     /** Width of the header copy of the cover: the container at 2x on phones, about 1x on wide screens. */
     private const HEADER_WIDTH = 1600;
 
+    /** Widths of the header copies offered in srcset; none is wider than the cover itself. */
+    private const HEADER_WIDTHS = [800, 1200, 1600];
+
     /**
-     * @return array{hero: string, icons: array<int, string>, icons_webp: array<int, string>, counts: array<int, int>, tiles: int[]}
+     * @return array{hero: string, hero_image: array{src?: string, srcset?: string, width?: int, height?: int}, icons: array<int, string>, icons_webp: array<int, string>, counts: array<int, int>, tiles: int[]}
      */
     public static function of(Context $context, int $idCategory): array
     {
@@ -52,6 +55,7 @@ class M4pCoreCategoryView
 
         return [
             'hero' => Validate::isLoadedObject($category) ? self::photo($idCategory) : '',
+            'hero_image' => Validate::isLoadedObject($category) ? self::photoSet($idCategory) : [],
             'icons' => $icons,
             'icons_webp' => $iconsWebp,
             'counts' => $counts,
@@ -82,6 +86,52 @@ class M4pCoreCategoryView
         }
 
         return _THEME_CAT_DIR_ . $name . '?' . filemtime($copy);
+    }
+
+    /**
+     * The header copies of a wide cover for srcset, with the size of the largest one; empty when the cover is not a
+     * header photo or no copy can be written.
+     *
+     * @return array{src?: string, srcset?: string, width?: int, height?: int}
+     */
+    private static function photoSet(int $idCategory): array
+    {
+        $file = _PS_CAT_IMG_DIR_ . $idCategory . '.jpg';
+        $size = is_file($file) ? @getimagesize($file) : false;
+        if (!$size || $size[1] <= 0 || $size[0] / $size[1] < self::PHOTO_RATIO) {
+            return [];
+        }
+
+        $copies = [];
+        foreach (self::HEADER_WIDTHS as $wanted) {
+            $width = min($wanted, (int) $size[0]);
+            if (isset($copies[$width])) {
+                continue;
+            }
+            $height = (int) round($width * $size[1] / $size[0]);
+            $name = $idCategory . '-m4p_header-' . $width . '.webp';
+            $copy = _PS_CAT_IMG_DIR_ . $name;
+            if ((!is_file($copy) || filemtime($copy) < filemtime($file)) && !ImageManager::resize($file, $copy, $width, $height, 'webp')) {
+                continue;
+            }
+            $copies[$width] = ['url' => _THEME_CAT_DIR_ . $name . '?' . filemtime($copy), 'height' => $height];
+        }
+        if ($copies === []) {
+            return [];
+        }
+
+        $srcset = [];
+        foreach ($copies as $width => $copy) {
+            $srcset[] = $copy['url'] . ' ' . $width . 'w';
+        }
+        $largest = (int) max(array_keys($copies));
+
+        return [
+            'src' => $copies[$largest]['url'],
+            'srcset' => implode(', ', $srcset),
+            'width' => $largest,
+            'height' => $copies[$largest]['height'],
+        ];
     }
 
     /**

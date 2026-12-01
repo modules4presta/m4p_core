@@ -128,7 +128,7 @@ not read them ignores them.
 | Every front page and the AJAX refresh of the mini cart | `$m4p_shop` (sales model, whether prices show), `$m4p_header` (header strip, delivery day and cut-off, sales phone and hours, account, mini cart amounts), `$m4p_footer` (light logo, sales department, payments, delivery, company line), `$m4p_newsletter`, `$m4p_logo_mark`, `$priceDisplay` |
 | Home page | `$m4p_featured_tile` |
 | Product page | `$m4p_product` (origin, sale unit, facts, composition, nutrition, price of one pack sold by weight) |
-| Category page and product lists | `$m4p_category` (the cover as a header photo when it is at least 1.6 times wider than tall, subcategory icons and tiles, product counts), `$m4p_listing` (products per page) |
+| Category page and product lists | `$m4p_category` (the cover as a header photo when it is at least 1.6 times wider than tall, with WebP copies 800, 1200 and 1600 px wide as `srcset`, subcategory icons and tiles, product counts), `$m4p_listing` (products per page) |
 | Search and 404 pages | `$m4p_bestsellers` (the most ordered products) |
 | Cart and checkout | `$m4p_cart` (sale units of the lines, VAT amount), `$m4p_methods` (carrier and payment icons, payment names) |
 | Order confirmation, order page, guest tracking | `$m4p_order` (lines, amounts, steps, carrier, address, sales manager), `$m4p_order_transfer` (bank details while a transfer is to be paid) |
