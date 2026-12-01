@@ -4,6 +4,13 @@ All notable changes to this module are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the module uses
 [semantic versioning](https://semver.org/).
 
+## [1.26.2] - 2026-11-30
+
+### Added
+
+- The category header photo comes as `hero_image` in `$m4p_category` too: WebP copies 800, 1200 and 1600 px wide
+  (none wider than the cover) as `srcset`, with the width and height of the largest one.
+
 ## [1.26.1] - 2026-11-27
 
 ### Added
