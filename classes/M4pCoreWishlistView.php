@@ -48,7 +48,7 @@ class M4pCoreWishlistView
             $lists[] = [
                 'id' => $idWishlist,
                 'name' => (string) $row['name'],
-                'date' => date('d.m.Y', strtotime((string) $row['date_upd']) ?: time()),
+                'date' => M4pCoreDates::date(strtotime((string) $row['date_upd']) ?: time()),
                 'count' => count($products),
                 'products' => $products,
             ];

@@ -37,12 +37,15 @@ it, it falls back to its own value, key by key.
 - **CMS page layout** – automatic, document with a table of contents, or a regular page
 - **Sales model** – companies (B2B), consumers (B2C) or both, with the customer groups that get the company view
 - **Theme variables** – ready data for the header, footer, product page, category page, cart, order confirmation and customer account pages
+- **One value per language** – the texts the storefront shows are entered per language, and the settings page shows one field per language
+- **Names in other languages** – the shop name and logo, the bank transfer details, carrier names, the unit of the unit price and the e-mail logo get a value per language, without changing what PrestaShop stores
+- **Dates in the shop language** – dates in the account, orders, discounts and wish lists follow the date format of the language
 - **Product image limit** – the original and every thumbnail fitted in a file size after each upload and thumbnail regeneration
 - **Overview page** – how complete each section is and which modules of the family are installed
 
 ### When the module is uninstalled
 
-Its back office pages and its hook go; the stored values and the two CMS tables stay, so putting the
+Its back office pages, its hooks and the `Carrier` override go; the stored values and the two CMS tables stay, so putting the
 module back brings everything along. Modules that read it fall back to their own configuration in
 the meantime.
 
@@ -78,11 +81,24 @@ them back if a restored database is missing them.
 | Customer account: orders | the statuses of the "To pay" and "In progress" filters, orders per page |
 | Product images | largest file in KB (default 0: off), longest side of the original (default 1440 px) – applied after every upload and thumbnail regeneration; 0 KB turns the limit off |
 | Browser tab | title shown while the customer is on another tab |
+| Names in other languages | shop name, logo, light logo and e-mail logo per language; with the bank transfer module (`ps_wirepayment`), the account owner and the bank name and address; the name of every carrier; the unit of every unit price in use |
 | Theme: colors, typography, layout and spacing, shape and effects | the CSS custom properties of the active theme, read from its tokens file |
 
 Every value is one row in `configuration` named `M4P_CORE_<FIELD>`, stored for the shop being
-edited, so a multistore keeps one set per shop. The back office prints the key under each field,
+edited, so a multistore keeps one set per shop. A field marked per language keeps one value per language
+(`configuration_lang`); read it with `Configuration::get('M4P_CORE_<FIELD>', $idLang)`. The back office prints the key under each field,
 which is what another module reads.
+
+## Names in other languages
+
+PrestaShop keeps the shop name, the logo, the bank transfer details, carrier names and the unit of the unit price
+in one language. The section **Names in other languages** gives each a field per language. An empty field keeps the
+PrestaShop value, shown in grey as the placeholder, and nothing is written back to PrestaShop.
+
+- The storefront and its e-mails show the value of the visitor's language; an e-mail takes the value of its recipient's language.
+- Carrier names reach the storefront through an override of `Carrier` that leaves the back office on the PrestaShop name.
+- The unit of the unit price is replaced in the presented product, in product pages and in listings.
+- The shop name, the bank account owner and the logos replace the PrestaShop settings for the current request only.
 
 ## The look of the theme
 
@@ -134,8 +150,8 @@ not read them ignores them.
 | Order confirmation, order page, guest tracking | `$m4p_order` (lines, amounts, steps, carrier, address, sales manager), `$m4p_order_transfer` (bank details while a transfer is to be paid) |
 | Customer account | `$m4p_account` (dashboard), `$m4p_history` (order list with filters), `$m4p_order_tones`, `$m4p_wishlists` (blockwishlist lists), `$m4p_discounts`, `$m4p_slips` |
 
-Templates also get the modifiers `{$quantity|m4p_units:$unit}` (Polish plural forms of sale units),
-`{$name|m4p_nbsp}` (no-break space before a unit) and `{$amount|m4p_price}`, and the `displayM4pPrice` hook
+Templates also get the modifiers `{$quantity|m4p_units:$unit}` (plural forms of sale units, Polish and English),
+`{$date|m4p_date}` (a date in the date format of the language of the page; `'time'`, `'day'` and `'daytime'` add the time or drop the year), `{$name|m4p_nbsp}` (no-break space before a unit) and `{$amount|m4p_price}`, and the `displayM4pPrice` hook
 prints the second price line of a product or cart line: `{hook h='displayM4pPrice' product=$product tax=true}`.
 
 Two front controllers serve the theme: `checkoutaddress` moves the cart of the signed-in customer onto a saved
@@ -200,12 +216,12 @@ against it before trusting the keys.
 |---|---|
 | PrestaShop | 1.7.6 – 9.x |
 | PHP | 7.4+ |
-| Requirements | none; the product image limit needs GD with WebP support |
+| Requirements | none; other modules may use the `m4p_date` modifier from 1.29.0, which is optional; the product image limit needs GD with WebP support |
 | Multistore | supported – values belong to the shop being edited; the pages ask for a single shop in the selector |
 | Themes | any theme; the theme sections need a tokens file (`assets/css/custom/tokens.css` or the path in `M4P_CORE_THEME_TOKENS_PATH`), the theme variables are read by the M4P theme |
 
 The module overrides `Group::getPriceDisplayMethod()`: in the consumer view of the sales model the storefront
-shows gross prices whatever the customer group says; the back office keeps the group setting. It adds two tables,
+shows gross prices whatever the customer group says; the back office keeps the group setting. It overrides `Carrier::__construct()` for the storefront names above. It adds two tables,
 for the date and the layout of CMS pages, and an **M4P** menu with two pages in the back office.
 
 ## Installation

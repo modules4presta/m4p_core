@@ -61,7 +61,7 @@ class M4pCoreOrderView
             'company' => $company,
             'vat_number' => trim((string) $invoice->vat_number),
             'reference' => (string) $order->reference,
-            'date' => date('d.m.Y, H:i', strtotime($order->date_add)),
+            'date' => M4pCoreDates::date((string) $order->date_add, true),
             'lines' => $lines,
             'weighed' => in_array(true, array_column($lines, 'weighed'), true),
             'amounts' => [
@@ -160,14 +160,14 @@ class M4pCoreOrderView
         $first = static function (callable $test) use ($history): string {
             foreach ($history as $row) {
                 if ($test($row)) {
-                    return date('d.m, H:i', strtotime((string) $row['date_add']));
+                    return M4pCoreDates::day((string) $row['date_add'], true);
                 }
             }
 
             return '';
         };
         $stateIs = static fn (string $key): callable => static fn (array $row): bool => (int) $row['id_order_state'] === (int) Configuration::get($key);
-        $received = date('d.m, H:i', strtotime((string) $order->date_add));
+        $received = M4pCoreDates::day((string) $order->date_add, true);
         $current = (int) $order->getCurrentState();
 
         foreach (['PS_OS_CANCELED', 'PS_OS_ERROR'] as $key) {
@@ -192,14 +192,14 @@ class M4pCoreOrderView
         return $out;
     }
 
-    /** When the order first reached a paid state, as "d.m, H:i". */
+    /** When the order first reached a paid state, as a short date with the time. */
     private static function paidAt(Order $order): string
     {
         $date = Db::getInstance()->getValue('SELECT MIN(oh.date_add) FROM ' . _DB_PREFIX_ . 'order_history oh
             JOIN ' . _DB_PREFIX_ . 'order_state os ON os.id_order_state = oh.id_order_state
             WHERE os.paid = 1 AND oh.id_order = ' . (int) $order->id);
 
-        return $date ? date('d.m, H:i', strtotime((string) $date)) : '';
+        return $date ? M4pCoreDates::day((string) $date, true) : '';
     }
 
     /**

@@ -202,6 +202,10 @@
         <source>Closed</source>
         <target>Closed</target>
       </trans-unit>
+      <trans-unit id="1063e38cb53d94d386f21227fcd84717">
+        <source>Remove</source>
+        <target>Remove</target>
+      </trans-unit>
       <trans-unit id="d518018ca0dafcb5266fcb71bef255e2">
         <source>Current file:</source>
         <target>Current file:</target>
@@ -237,6 +241,50 @@
       <trans-unit id="fde7f4165af52fdbfd44ad6df1700625">
         <source>Regular page</source>
         <target>Regular page</target>
+      </trans-unit>
+      <trans-unit id="e93c33bd1341ab74195430daeb63db13">
+        <source>Shop name</source>
+        <target>Shop name</target>
+      </trans-unit>
+      <trans-unit id="8c2857a9ad1d8f31659e35e904e20fa6">
+        <source>Logo</source>
+        <target>Logo</target>
+      </trans-unit>
+      <trans-unit id="41a65b3a82f3c6618c916bafa314ce31">
+        <source>PNG, WebP or JPG in the size of the shop logo. Empty: the shop logo.</source>
+        <target>PNG, WebP or JPG in the size of the shop logo. Empty: the shop logo.</target>
+      </trans-unit>
+      <trans-unit id="93599109f57d404b0eeb8ed03b5f82c1">
+        <source>Light logo</source>
+        <target>Light logo</target>
+      </trans-unit>
+      <trans-unit id="c421568c84524e22b7bfc9367cd7bbd5">
+        <source>PNG, WebP or JPG for dark backgrounds (footer). Empty: the light logo from Footer.</source>
+        <target>PNG, WebP or JPG for dark backgrounds (footer). Empty: the light logo from Footer.</target>
+      </trans-unit>
+      <trans-unit id="42a8675a22a6d489dc87b5cbd680dc34">
+        <source>Logo in e-mails</source>
+        <target>Logo in e-mails</target>
+      </trans-unit>
+      <trans-unit id="77f180c38f903a942ac4faece58b5f0b">
+        <source>PNG or JPG, twice the width it is shown at in the e-mail. Empty: the e-mail logo of the shop.</source>
+        <target>PNG or JPG, twice the width it is shown at in the e-mail. Empty: the e-mail logo of the shop.</target>
+      </trans-unit>
+      <trans-unit id="82b6d0cc4c675ebeb9ce44a37fda6e4d">
+        <source>Bank transfer: account owner</source>
+        <target>Bank transfer: account owner</target>
+      </trans-unit>
+      <trans-unit id="8df7ae04d5d8240ce41bffd9ba9674a0">
+        <source>Bank transfer: bank name and address</source>
+        <target>Bank transfer: bank name and address</target>
+      </trans-unit>
+      <trans-unit id="5edc2f7639916cf1db25527b7def1f44">
+        <source>Carrier: %name%</source>
+        <target>Carrier: %name%</target>
+      </trans-unit>
+      <trans-unit id="b981d6ef8ef538eb19e3c396f366683b">
+        <source>Unit of the unit price: %unit%</source>
+        <target>Unit of the unit price: %unit%</target>
       </trans-unit>
       <trans-unit id="aea23489ce3aa9b6406ebb28e0cda430">
         <source>Windows</source>
@@ -405,10 +453,6 @@
       <trans-unit id="fc717b6bf2ca6d1bf363c43e57d73528">
         <source>The logo, payments and delivery in the footer. The link columns are edited in Link List, the company line in Company data.</source>
         <target>The logo, payments and delivery in the footer. The link columns are edited in Link List, the company line in Company data.</target>
-      </trans-unit>
-      <trans-unit id="93599109f57d404b0eeb8ed03b5f82c1">
-        <source>Light logo</source>
-        <target>Light logo</target>
       </trans-unit>
       <trans-unit id="d18f77bf02e897cdc1e4bc40e14f772c">
         <source>PNG or WebP with a transparent background, about 360 × 80 px. Without it the footer shows the shop name.</source>
@@ -782,6 +826,14 @@
         <source>The icon next to every carrier and payment method in the checkout and on the order confirmation, and the name and the line under it of every payment method in the checkout. Without a choice the icon follows the carrier name or the payment module.</source>
         <target>The icon next to every carrier and payment method in the checkout and on the order confirmation, and the name and the line under it of every payment method in the checkout. Without a choice the icon follows the carrier name or the payment module.</target>
       </trans-unit>
+      <trans-unit id="206e961e37c4ab10d87af130c4d93e49">
+        <source>Names in other languages</source>
+        <target>Names in other languages</target>
+      </trans-unit>
+      <trans-unit id="424cf1a09c5dbc258d5ce612cb13226f">
+        <source>Names PrestaShop keeps in one language: the shop name and logo, the bank transfer details, carrier names and the unit of the unit price. Fill in a language to show it on the storefront and in e-mails in that language. An empty field shows the PrestaShop value, given in grey.</source>
+        <target>Names PrestaShop keeps in one language: the shop name and logo, the bank transfer details, carrier names and the unit of the unit price. Fill in a language to show it on the storefront and in e-mails in that language. An empty field shows the PrestaShop value, given in grey.</target>
+      </trans-unit>
       <trans-unit id="8bcab46fc9d3d80399f29766931b6e51">
         <source>Customer account: orders</source>
         <target>Customer account: orders</target>
@@ -853,10 +905,6 @@
       <trans-unit id="6adf97f83acf6453d4a6a4b1070f3754">
         <source>None</source>
         <target>None</target>
-      </trans-unit>
-      <trans-unit id="5edc2f7639916cf1db25527b7def1f44">
-        <source>Carrier: %name%</source>
-        <target>Carrier: %name%</target>
       </trans-unit>
       <trans-unit id="e7f3c0c661dd27febba7da13eea20ba5">
         <source>Payment: %name%</source>

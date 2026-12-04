@@ -39,7 +39,7 @@ class M4pCoreSlipView
             $slips[(int) $row['id_order_slip']] = [
                 'number' => $prefix . sprintf('%06d', (int) $row['id_order_slip']),
                 'amount' => $locale->formatPrice($gross, $iso),
-                'date' => date('d.m.Y', strtotime((string) $row['date_add']) ?: time()),
+                'date' => M4pCoreDates::date(strtotime((string) $row['date_add']) ?: time()),
             ];
         }
 

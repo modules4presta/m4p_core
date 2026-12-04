@@ -72,6 +72,13 @@ class AdminM4pCoreSettingsController extends ModuleAdminController
 
         $result = M4pCoreSettings::saveSection($section, $input);
         foreach ($section['fields'] as $field) {
+            if (!empty($field['lang']) && ($field['type'] ?? '') === 'file') {
+                $remove = Tools::getValue($field['key'] . '_REMOVE');
+                if (!M4pCoreLogoMark::saveLang($_FILES[$field['key']] ?? null, is_array($remove) ? $remove : [], (string) $field['key'])) {
+                    $result['refused'][] = $field['key'];
+                }
+                continue;
+            }
             $store = M4pCoreLogoMark::STORES[$field['store'] ?? ''] ?? null;
             if ($store !== null && !M4pCoreLogoMark::save($_FILES[$field['key']] ?? null, (bool) Tools::getValue($store[1]), $store[0])) {
                 $result['refused'][] = $field['key'];
@@ -125,7 +132,7 @@ class AdminM4pCoreSettingsController extends ModuleAdminController
         foreach ($section['fields'] as $field) {
             $key = (string) $field['key'];
 
-            if (in_array($field['type'] ?? 'text', ['switch', 'file', 'days', 'week'], true) || in_array($key, $result['refused'], true)) {
+            if (!empty($field['lang']) || in_array($field['type'] ?? 'text', ['switch', 'file', 'days', 'week'], true) || in_array($key, $result['refused'], true)) {
                 continue;
             }
 
@@ -210,9 +217,12 @@ class AdminM4pCoreSettingsController extends ModuleAdminController
         $values = M4pCoreSettings::ofSection($section);
 
         // A refused field shows the value that was sent, so it does not have to be typed again.
+        $langFields = array_column(array_filter($section['fields'], static function (array $field): bool {
+            return !empty($field['lang']);
+        }), 'key');
         foreach ($this->refused as $key) {
             $sent = Tools::getValue($key);
-            $values[$key] = is_array($sent) ? implode(',', $sent) : (string) $sent;
+            $values[$key] = is_array($sent) && !in_array($key, $langFields, true) ? implode(',', $sent) : $sent;
         }
 
         $ticked = [];
@@ -261,6 +271,7 @@ class AdminM4pCoreSettingsController extends ModuleAdminController
             'm4p_shop' => M4pCoreSettings::shopName(),
             'm4p_refused' => $this->refused,
             'm4p_can_edit' => $this->access('edit'),
+            'm4p_languages' => Language::getLanguages(false),
         ]);
 
         $this->content .= $this->context->smarty->fetch(
