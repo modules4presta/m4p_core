@@ -84,9 +84,13 @@ class M4pCoreDates
         return $pattern !== '' ? $pattern : self::FALLBACK;
     }
 
-    /** d.m.Y → d.m, j M Y → j M, m/d/Y → m/d */
+    /** Y-m-d → m-d, d.m.Y → d.m, j M Y → j M, m/d/Y → m/d: the year goes with the separator next to it. */
     private static function withoutYear(string $pattern): string
     {
-        return trim((string) preg_replace('/[\s.,\/-]*[Yy]|[Yy][\s.,\/-]*/', '', $pattern));
+        $pattern = preg_match('/^[Yy]/', $pattern)
+            ? (string) preg_replace('/^[Yy][\s.,\/-]*/', '', $pattern)
+            : (string) preg_replace('/[\s.,\/-]*[Yy]/', '', $pattern);
+
+        return trim($pattern, " \t.,/-");
     }
 }
