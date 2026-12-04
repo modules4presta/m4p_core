@@ -28,12 +28,12 @@ class M4pCoreTheme
     /** Tokens of the typefaces: the theme declares them, this module leaves them alone. */
     public const FONT_TOKENS = ['font-display', 'font-body'];
 
-    /** Section id => [title, icon], in menu order. */
+    /** Section id => icon, in menu order. */
     private const GROUPS = [
-        'theme_colors' => ['Theme: colors', 'icon-tint'],
-        'theme_typography' => ['Theme: typography', 'icon-font'],
-        'theme_layout' => ['Theme: layout and spacing', 'icon-columns'],
-        'theme_shape' => ['Theme: shape and effects', 'icon-square-o'],
+        'theme_colors' => 'icon-tint',
+        'theme_typography' => 'icon-font',
+        'theme_layout' => 'icon-columns',
+        'theme_shape' => 'icon-square-o',
     ];
 
     /**
@@ -64,13 +64,19 @@ class M4pCoreTheme
             ];
         }
 
+        $titles = [
+            'theme_colors' => $module->trans('Theme: colors', [], 'Modules.M4pcore.Admin'),
+            'theme_typography' => $module->trans('Theme: typography', [], 'Modules.M4pcore.Admin'),
+            'theme_layout' => $module->trans('Theme: layout and spacing', [], 'Modules.M4pcore.Admin'),
+            'theme_shape' => $module->trans('Theme: shape and effects', [], 'Modules.M4pcore.Admin'),
+        ];
         $sections = [];
-        foreach (self::GROUPS as $id => [$title, $icon]) {
+        foreach (self::GROUPS as $id => $icon) {
             if ($fields[$id] === []) {
                 continue;
             }
             $sections[$id] = [
-                'title' => $module->trans($title, [], 'Modules.M4pcore.Admin'),
+                'title' => $titles[$id],
                 'description' => $module->trans(
                     'Values of the active theme. An empty field keeps the theme value shown in grey.',
                     [],
