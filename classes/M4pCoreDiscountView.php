@@ -57,7 +57,7 @@ class M4pCoreDiscountView
                 'free_shipping' => (bool) $rule['free_shipping'],
                 'minimum' => (float) $rule['minimum_amount'] > 0 ? $locale->formatPrice((float) $rule['minimum_amount'], $minimumIso) : '',
                 'minimum_net' => !(bool) $rule['minimum_amount_tax'],
-                'ends' => $ends->format('d.m.Y'),
+                'ends' => M4pCoreDates::date($ends),
                 'days_left' => $daysLeft >= 0 && $daysLeft <= self::ENDING_DAYS ? $daysLeft : null,
                 'uses_left' => (int) $rule['quantity_for_user'],
                 'combinable' => !(bool) $rule['cart_rule_restriction'],

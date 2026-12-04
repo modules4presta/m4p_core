@@ -4,6 +4,30 @@ All notable changes to this module are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the module uses
 [semantic versioning](https://semver.org/).
 
+## [1.29.0] - 2026-12-04
+
+### Added
+
+- The texts the storefront shows (header strip, footer delivery, pickup and payment lines, newsletter, featured tile,
+  title of an inactive tab, opening hours, payment names and notes in the checkout, the text for visitors instead of
+  the price, the share capital and the legal name of the company) have a value per language; the settings page shows
+  one field per language.
+- Section "Names in other languages": the shop name, the logo, the light logo and the logo of e-mails, the account
+  owner and the bank of the bank transfer module, carrier names and the unit of the unit price have a value per
+  language. The storefront, its e-mails, the checkout and the order history show the value of their language; an empty
+  field keeps the PrestaShop value, and PrestaShop itself is not changed. An e-mail takes the values of its recipient's
+  language. Carrier names come through an override of `Carrier` that acts on the storefront only.
+- `M4pCoreDates` and the Smarty modifier `m4p_date`: dates in the account, orders, discounts, wish lists and the
+  delivery day follow the date format of the language (12.11.2026 in Polish, 12 Nov 2026 in English).
+- `m4p_units` gives English sale units and counted words their plural (1 case, 3 cases; 5 items).
+- Hooks `actionFrontControllerInitAfter`, `actionEmailSendBefore`, `actionPresentProduct` and
+  `actionPresentProductListing`.
+
+### Upgrade
+
+- The upgrade gives every language the value stored so far for the texts above, registers the hooks and the
+  `Carrier` override, and gives the default language the current PrestaShop values of the names. Stored values are kept.
+
 ## [1.26.2] - 2026-11-30
 
 ### Added

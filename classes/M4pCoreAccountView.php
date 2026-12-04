@@ -68,7 +68,7 @@ class M4pCoreAccountView
         return [
             'id' => (int) $order->id,
             'reference' => (string) $order->reference,
-            'date' => date('d.m.Y', strtotime((string) $order->date_add)),
+            'date' => M4pCoreDates::date((string) $order->date_add),
             'lines' => (int) Db::getInstance()->getValue('SELECT COUNT(*) FROM `' . _DB_PREFIX_ . 'order_detail` WHERE `id_order` = ' . (int) $order->id),
             'total' => self::price($context, $order, (float) ($net ? $order->total_paid_tax_excl : $order->total_paid_tax_incl)),
             'payment' => (string) $order->payment,

@@ -69,6 +69,29 @@
                 </label>
               {/foreach}
             </div>
+          {elseif !empty($field.lang)}
+            {foreach from=$m4p_languages item=language}
+              <div class="input-group m4p-core-lang">
+                <span class="input-group-addon" lang="{$language.iso_code|escape:'html':'UTF-8'}">{$language.iso_code|upper|escape:'html':'UTF-8'}</span>
+                {if $field.type == 'file'}
+                  <input type="file" class="form-control" id="f-{$field.key|escape:'html':'UTF-8'}{if !$language@first}-{$language.id_lang|intval}{/if}"
+                    name="{$field.key|escape:'html':'UTF-8'}[{$language.id_lang|intval}]"{if isset($field.accept)} accept="{$field.accept|escape:'html':'UTF-8'}"{/if}{if !$m4p_can_edit} disabled{/if}>
+                  {if !empty($value[$language.id_lang])}
+                    <span class="input-group-addon">
+                      <code>{$value[$language.id_lang]|escape:'html':'UTF-8'}</code>
+                      <label class="m4p-core-check"><input type="checkbox" name="{$field.key|escape:'html':'UTF-8'}_REMOVE[{$language.id_lang|intval}]" value="1"{if !$m4p_can_edit} disabled{/if}> {l s='Remove' d='Modules.M4pcore.Admin'}</label>
+                    </span>
+                  {/if}
+                {elseif $field.type == 'textarea'}
+                  <textarea class="form-control" id="f-{$field.key|escape:'html':'UTF-8'}{if !$language@first}-{$language.id_lang|intval}{/if}"
+                    name="{$field.key|escape:'html':'UTF-8'}[{$language.id_lang|intval}]" rows="3"{if !$m4p_can_edit} readonly{/if}>{$value[$language.id_lang]|default:''|escape:'html':'UTF-8'}</textarea>
+                {else}
+                  <input type="text" class="form-control" id="f-{$field.key|escape:'html':'UTF-8'}{if !$language@first}-{$language.id_lang|intval}{/if}"
+                    name="{$field.key|escape:'html':'UTF-8'}[{$language.id_lang|intval}]" value="{$value[$language.id_lang]|default:''|escape:'html':'UTF-8'}"
+                    {if isset($field.placeholder)} placeholder="{$field.placeholder|escape:'html':'UTF-8'}"{/if}{if !$m4p_can_edit} readonly{/if}>
+                {/if}
+              </div>
+            {/foreach}
           {elseif $field.type == 'textarea'}
             <textarea class="form-control" id="f-{$field.key|escape:'html':'UTF-8'}"
               name="{$field.key|escape:'html':'UTF-8'}" rows="3"{if !$m4p_can_edit} readonly{/if}>{$value|escape:'html':'UTF-8'}</textarea>

@@ -26,6 +26,11 @@ class M4pCoreLogoMark
     public const LIGHT_REMOVE_KEY = 'LOGO_LIGHT_REMOVE';
     public const NEWSLETTER_KEY = 'NEWSLETTER_IMAGE';
     public const NEWSLETTER_REMOVE_KEY = 'NEWSLETTER_IMAGE_REMOVE';
+    /** Per language: the header logo instead of the shop logo, the light logo instead of LOGO_LIGHT. */
+    public const LANG_KEY = 'LOGO_LANG';
+    public const LIGHT_LANG_KEY = 'LOGO_LIGHT_LANG';
+    /** Per language: the logo of e-mails instead of PS_LOGO_MAIL. */
+    public const MAIL_LANG_KEY = 'LOGO_MAIL_LANG';
     /** Setting that holds the file => the switch that removes it, per `store` of a file field. */
     public const STORES = [
         'logo_mark' => [self::KEY, self::REMOVE_KEY],
@@ -33,7 +38,8 @@ class M4pCoreLogoMark
         'newsletter_image' => [self::NEWSLETTER_KEY, self::NEWSLETTER_REMOVE_KEY],
     ];
     /** Stored file name prefix per setting. */
-    private const PREFIX = [self::KEY => 'mark', self::LIGHT_KEY => 'light', self::NEWSLETTER_KEY => 'newsletter'];
+    private const PREFIX = [self::KEY => 'mark', self::LIGHT_KEY => 'light', self::NEWSLETTER_KEY => 'newsletter',
+        self::LANG_KEY => 'logo', self::LIGHT_LANG_KEY => 'light', self::MAIL_LANG_KEY => 'mail'];
     private const DIR = 'm4p_logo/';
     private const TYPES = ['image/png' => 'png', 'image/webp' => 'webp', 'image/jpeg' => 'jpg'];
     private const MAX_BYTES = 1048576;
@@ -62,9 +68,60 @@ class M4pCoreLogoMark
         return true;
     }
 
+    /**
+     * Stores the file uploaded for each language of a field with one file per language, or removes it.
+     *
+     * @param array<string, mixed>|null $upload the $_FILES entry of the field, files keyed by language id
+     * @param array<int|string, mixed> $remove language id => remove switch
+     *
+     * @return bool false when an upload is not an image the field accepts
+     */
+    public static function saveLang(?array $upload, array $remove, string $key): bool
+    {
+        $stored = true;
+        foreach (Language::getIDs(false) as $idLang) {
+            $idLang = (int) $idLang;
+            $file = $upload === null ? null : [
+                'name' => $upload['name'][$idLang] ?? '',
+                'tmp_name' => $upload['tmp_name'][$idLang] ?? '',
+                'error' => $upload['error'][$idLang] ?? UPLOAD_ERR_NO_FILE,
+            ];
+            if ($file !== null && (int) $file['error'] !== UPLOAD_ERR_NO_FILE) {
+                $stored = self::store($file, $key, $idLang) && $stored;
+                continue;
+            }
+            if (!empty($remove[$idLang])) {
+                self::delete(self::langFile($key, $idLang));
+                self::setLang($key, $idLang, '');
+            }
+        }
+
+        return $stored;
+    }
+
+    /** The file of one language of a field with one file per language, '' without one. */
+    public static function langFile(string $key, int $idLang): string
+    {
+        $file = trim((string) M4pCoreSettings::get($key, '', null, $idLang));
+
+        return $file !== '' && is_file(_PS_IMG_DIR_ . self::DIR . $file) ? $file : '';
+    }
+
+    /** Path of a logo of the language under img/, the way PS_LOGO and PS_LOGO_MAIL store it; '' without one. */
+    public static function langLogo(int $idLang, string $key = self::LANG_KEY): string
+    {
+        $file = self::langFile($key, $idLang);
+
+        return $file !== '' ? self::DIR . $file : '';
+    }
+
     public static function url(string $key = self::KEY): string
     {
         $file = (string) M4pCoreSettings::get($key, '');
+        if ($key === self::LIGHT_KEY) {
+            $language = Context::getContext()->language;
+            $file = ($language ? self::langFile(self::LIGHT_LANG_KEY, (int) $language->id) : '') ?: $file;
+        }
         if ($file === '' || !is_file(_PS_IMG_DIR_ . self::DIR . $file)) {
             return '';
         }
@@ -86,7 +143,7 @@ class M4pCoreLogoMark
     /**
      * @param array<string, mixed> $upload
      */
-    private static function store(array $upload, string $key): bool
+    private static function store(array $upload, string $key, ?int $idLang = null): bool
     {
         $tmp = (string) ($upload['tmp_name'] ?? '');
         if ((int) $upload['error'] !== UPLOAD_ERR_OK || !is_uploaded_file($tmp) || filesize($tmp) > self::MAX_BYTES) {
@@ -111,6 +168,16 @@ class M4pCoreLogoMark
             return false;
         }
 
+        if ($idLang !== null) {
+            $previous = self::langFile($key, $idLang);
+            self::setLang($key, $idLang, $file);
+            if ($previous !== $file) {
+                self::delete($previous);
+            }
+
+            return true;
+        }
+
         $previous = (string) M4pCoreSettings::get($key, '');
         M4pCoreSettings::set($key, $file);
         if ($previous !== $file) {
@@ -118,6 +185,16 @@ class M4pCoreLogoMark
         }
 
         return true;
+    }
+
+    private static function setLang(string $key, int $idLang, string $file): void
+    {
+        $values = [];
+        foreach (Language::getIDs(false) as $id) {
+            $values[(int) $id] = (string) M4pCoreSettings::get($key, '', null, (int) $id);
+        }
+        $values[$idLang] = $file;
+        M4pCoreSettings::set($key, $values);
     }
 
     private static function removeKey(string $key): string

@@ -27,15 +27,22 @@ class M4pCoreSettings
     public const SCHEMA_KEY = 'M4P_CORE_SCHEMA';
 
     /**
+     * A text field marked `lang` keeps one value per language; the others ignore the language.
+     *
      * @param string $key short name, such as COMPANY_PHONE
      * @param mixed $default
      * @param int|null $idShop
+     * @param int|null $idLang the language of the context when left out
      *
      * @return mixed
      */
-    public static function get(string $key, $default = null, ?int $idShop = null)
+    public static function get(string $key, $default = null, ?int $idShop = null, ?int $idLang = null)
     {
-        $value = Configuration::get(self::PREFIX . $key, null, null, $idShop);
+        if ($idLang === null) {
+            $language = Context::getContext()->language;
+            $idLang = $language ? (int) $language->id : (int) Configuration::get('PS_LANG_DEFAULT');
+        }
+        $value = Configuration::get(self::PREFIX . $key, $idLang, null, $idShop);
 
         return $value === false || $value === null || $value === '' ? $default : $value;
     }
@@ -96,7 +103,13 @@ class M4pCoreSettings
     {
         $out = [];
         foreach ($section['fields'] ?? [] as $field) {
-            $out[$field['key']] = self::get($field['key'], $field['default'] ?? '');
+            if (empty($field['lang'])) {
+                $out[$field['key']] = self::get($field['key'], $field['default'] ?? '');
+                continue;
+            }
+            foreach (Language::getIDs(false) as $idLang) {
+                $out[$field['key']][(int) $idLang] = self::get($field['key'], $field['default'] ?? '', null, (int) $idLang);
+            }
         }
 
         return $out;
@@ -129,6 +142,11 @@ class M4pCoreSettings
             }
 
             if ($type === 'file') {
+                continue;
+            }
+
+            if (!empty($field['lang'])) {
+                self::saveLangField($field, is_array($raw) ? $raw : [], $refused, $changed);
                 continue;
             }
 
@@ -173,6 +191,42 @@ class M4pCoreSettings
         }
 
         return ['refused' => $refused, 'changed' => $changed];
+    }
+
+    /**
+     * Writes one value per language; one value that does not fit keeps every language as it was.
+     *
+     * @param array<string, mixed> $field
+     * @param array<int|string, mixed> $raw id_lang => value
+     * @param string[] $refused
+     * @param string[] $changed
+     */
+    private static function saveLangField(array $field, array $raw, array &$refused, array &$changed): void
+    {
+        $key = (string) $field['key'];
+        $sent = [];
+        $values = [];
+        foreach (Language::getIDs(false) as $idLang) {
+            $value = isset($raw[$idLang]) && is_scalar($raw[$idLang]) ? trim((string) $raw[$idLang]) : '';
+            $clean = $value === '' ? '' : self::clean((string) ($field['type'] ?? 'text'), $value, $field);
+            if ($clean === null) {
+                $refused[] = $key;
+
+                return;
+            }
+            $sent[(int) $idLang] = $value;
+            $values[(int) $idLang] = $clean;
+        }
+
+        self::set($key, $values);
+
+        foreach ($sent as $idLang => $value) {
+            if ((string) self::get($key, '', null, $idLang) !== $value) {
+                $changed[] = $key;
+
+                return;
+            }
+        }
     }
 
     /**

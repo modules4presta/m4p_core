@@ -33,6 +33,8 @@ require_once __DIR__ . '/classes/M4pCoreCmsToc.php';
 require_once __DIR__ . '/classes/M4pCoreCategoryView.php';
 require_once __DIR__ . '/classes/M4pCoreBestsellers.php';
 require_once __DIR__ . '/classes/M4pCoreUnits.php';
+require_once __DIR__ . '/classes/M4pCoreDates.php';
+require_once __DIR__ . '/classes/M4pCoreLocalNames.php';
 require_once __DIR__ . '/classes/M4pCoreOrderView.php';
 require_once __DIR__ . '/classes/M4pCoreWishlistView.php';
 require_once __DIR__ . '/classes/M4pCoreDiscountView.php';
@@ -53,7 +55,8 @@ class M4p_Core extends Module
     /** Runs after the core writes a product image and its thumbnails: upload, import, thumbnail regeneration. */
     public const IMAGE_HOOKS = ['actionWatermark'];
 
-    public const FRONT_HOOKS = ['displayHeader', 'filterCmsContent', 'actionObjectCmsAddAfter', 'actionObjectCmsUpdateAfter', 'actionFrontControllerSetVariables', 'displayM4pPrice', 'actionFrontControllerDetectContextCountryAfter'];
+    public const FRONT_HOOKS = ['displayHeader', 'filterCmsContent', 'actionObjectCmsAddAfter', 'actionObjectCmsUpdateAfter', 'actionFrontControllerSetVariables', 'displayM4pPrice', 'actionFrontControllerDetectContextCountryAfter',
+        'actionFrontControllerInitAfter', 'actionEmailSendBefore', 'actionPresentProduct', 'actionPresentProductListing'];
 
     public const CMS_FORM_HOOKS = [
         'actionCmsPageFormBuilderModifier',
@@ -66,7 +69,7 @@ class M4p_Core extends Module
     {
         $this->name = 'm4p_core';
         $this->tab = 'administration';
-        $this->version = '1.26.2';
+        $this->version = '1.29.0';
         $this->author = 'Modules4Presta';
         $this->need_instance = 0;
         $this->ps_versions_compliancy = ['min' => '1.7.6.0', 'max' => _PS_VERSION_];
@@ -135,6 +138,7 @@ class M4p_Core extends Module
     public function hookActionFrontControllerSetVariables(array $params): void
     {
         M4pCoreUnits::registerModifier($this->context->smarty);
+        M4pCoreDates::registerModifier($this->context->smarty);
         $controller = $this->context->controller;
         (new M4pCoreFrontVariables($this->context))->assign($controller instanceof FrontController ? (string) $controller->php_self : null);
         if ($controller instanceof CmsController) {
@@ -230,6 +234,37 @@ class M4p_Core extends Module
      *
      * @param array<string, mixed> $params
      */
+    public function hookActionFrontControllerInitAfter(): void
+    {
+        M4pCoreLocalNames::applyToRequest((int) $this->context->language->id);
+    }
+
+    /**
+     * @param array<string, mixed> $params
+     */
+    public function hookActionEmailSendBefore(array $params): bool
+    {
+        M4pCoreLocalNames::applyToMail($params);
+
+        return true;
+    }
+
+    /**
+     * @param array<string, mixed> $params
+     */
+    public function hookActionPresentProduct(array $params): void
+    {
+        M4pCoreLocalNames::applyToProduct($params['presentedProduct'], (int) $this->context->language->id);
+    }
+
+    /**
+     * @param array<string, mixed> $params
+     */
+    public function hookActionPresentProductListing(array $params): void
+    {
+        M4pCoreLocalNames::applyToProduct($params['presentedProduct'], (int) $this->context->language->id);
+    }
+
     public function hookActionWatermark(array $params): void
     {
         $idImage = (int) ($params['id_image'] ?? 0);
@@ -259,6 +294,7 @@ class M4p_Core extends Module
     public function hookDisplayHeader(): string
     {
         M4pCoreUnits::registerModifier($this->context->smarty);
+        M4pCoreDates::registerModifier($this->context->smarty);
         $tabBlurTitle = (string) M4pCoreSettings::get('TAB_BLUR_TITLE', '');
         if ($tabBlurTitle !== '') {
             Media::addJsDef(['m4pTabBlurTitle' => $tabBlurTitle]);

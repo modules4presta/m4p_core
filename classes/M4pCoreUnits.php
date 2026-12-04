@@ -15,7 +15,7 @@ if (!defined('_PS_VERSION_')) {
 }
 
 /**
- * A count with the sale unit in the right grammatical form: 1 karton, 3 kartony, 198 kartonów. Units outside the
+ * A count with the sale unit in the right grammatical form: 1 karton, 3 kartony, 198 kartonów; 1 case, 3 cases. Units outside the
  * dictionary (kg, abbreviations such as op. or szt.) and fractional counts keep the unit as written. In templates:
  * {$quantity|m4p_units:$unit}, and after "from" (genitive: od 1 kartonu, od 5 kartonów) {$quantity|m4p_units:$unit:'from'}.
  */
@@ -41,6 +41,26 @@ class M4pCoreUnits
         'pozycja' => ['pozycja', 'pozycje', 'pozycji', 'pozycji'],
         'zamówienie' => ['zamówienie', 'zamówienia', 'zamówień', 'zamówienia'],
         'nowa wiadomość' => ['nowa wiadomość', 'nowe wiadomości', 'nowych wiadomości', 'nowej wiadomości'],
+        'case' => ['case', 'cases', 'cases', 'case'],
+        'crate' => ['crate', 'crates', 'crates', 'crate'],
+        'bag' => ['bag', 'bags', 'bags', 'bag'],
+        'pack' => ['pack', 'packs', 'packs', 'pack'],
+        'piece' => ['piece', 'pieces', 'pieces', 'piece'],
+        'pallet' => ['pallet', 'pallets', 'pallets', 'pallet'],
+        'bottle' => ['bottle', 'bottles', 'bottles', 'bottle'],
+        'tin' => ['tin', 'tins', 'tins', 'tin'],
+        'jar' => ['jar', 'jars', 'jars', 'jar'],
+        'bucket' => ['bucket', 'buckets', 'buckets', 'bucket'],
+        'canister' => ['canister', 'canisters', 'canisters', 'canister'],
+        'tray' => ['tray', 'trays', 'trays', 'tray'],
+        'roll' => ['roll', 'rolls', 'rolls', 'roll'],
+        'product' => ['product', 'products', 'products', 'product'],
+        'item' => ['item', 'items', 'items', 'item'],
+        'order' => ['order', 'orders', 'orders', 'order'],
+        'use' => ['use', 'uses', 'uses', 'use'],
+        'day' => ['day', 'days', 'days', 'day'],
+        'request' => ['request', 'requests', 'requests', 'request'],
+        'new message' => ['new message', 'new messages', 'new messages', 'new message'],
     ];
 
     /**
@@ -82,7 +102,7 @@ class M4pCoreUnits
      */
     public static function noBreak(string $text): string
     {
-        return (string) preg_replace('/(\d(?:[,.]\d+)?)\s+(?=(?:×|x|kg|dag|mg|g|ml|cl|l|szt\.?|op\.|cm|mm|m|%)(?![\p{L}\d]))/u', "$1\u{00A0}", $text);
+        return (string) preg_replace('/(\d(?:[,.]\d+)?)\s+(?=(?:×|x|kg|dag|mg|g|ml|cl|l|szt\.?|pcs|op\.|cm|mm|m|%)(?![\p{L}\d]))/u', "$1\u{00A0}", $text);
     }
 
     /** Registers the {$quantity|m4p_units:$unit} and {$name|m4p_nbsp} modifiers once per request. */

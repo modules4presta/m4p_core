@@ -158,8 +158,8 @@ class M4pCoreFrontVariables
             'after_add' => M4pCoreSettings::get('CART_AFTER_ADD', 'minicart') === 'modal' ? 'modal' : 'minicart',
             'strip_guest' => strtr($guestText, ['{cutoff}' => $cutoff]),
             'cutoff' => $cutoff,
-            'delivery_day' => $this->headerDayName($delivery, 'EEEE') . ' ' . $delivery->format('d.m'),
-            'delivery_day_short' => $this->headerDayName($delivery, 'EEE') . ' ' . $delivery->format('d.m'),
+            'delivery_day' => $this->headerDayName($delivery, 'EEEE') . ' ' . M4pCoreDates::day($delivery),
+            'delivery_day_short' => $this->headerDayName($delivery, 'EEE') . ' ' . M4pCoreDates::day($delivery),
             'deadline' => $deadline->getTimestamp() * 1000,
             'hours_left' => intdiv($minutesLeft, 60),
             'minutes_left' => $minutesLeft % 60,
@@ -237,7 +237,7 @@ class M4pCoreFrontVariables
             return '';
         }
 
-        return $this->headerDayName($day, 'EEEE') . ' ' . $day->format('d.m');
+        return $this->headerDayName($day, 'EEEE') . ' ' . M4pCoreDates::day($day);
     }
 
     private function headerDayName(DateTimeImmutable $day, string $pattern): string

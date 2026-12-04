@@ -46,5 +46,7 @@
 .m4p-core-color { display: flex; gap: 8px; align-items: center; max-width: 360px; }
 .m4p-core-color__picker { flex: none; width: 40px; height: 32px; padding: 0; border: 1px solid #bbcdd2; border-radius: 3px; background: none; cursor: pointer; }
 .m4p-core-week { display: grid; gap: 6px; }
+.m4p-core-lang + .m4p-core-lang { margin-top: 6px; }
+.m4p-core-lang .input-group-addon { min-width: 44px; font-weight: 600; }
 .m4p-core-settings__form .m4p-core-week__day { display: flex; align-items: center; gap: 12px; margin: 0; font-weight: 400; }
 .m4p-core-settings__form .m4p-core-week__day span { width: 110px; }
