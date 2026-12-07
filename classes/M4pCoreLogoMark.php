@@ -22,6 +22,12 @@ class M4pCoreLogoMark
 {
     public const KEY = 'LOGO_MARK';
     public const REMOVE_KEY = 'LOGO_MARK_REMOVE';
+    /** Screen width, in px, from which the header shows the full logo instead of the sign. */
+    public const WIDTH_KEY = 'LOGO_MARK_WIDTH';
+    /** Bootstrap `lg`: phones and tablets show the sign. */
+    public const DEFAULT_WIDTH = 992;
+    /** The width the theme stylesheet switches at. */
+    private const THEME_WIDTH = 720;
     public const LIGHT_KEY = 'LOGO_LIGHT';
     public const LIGHT_REMOVE_KEY = 'LOGO_LIGHT_REMOVE';
     public const NEWSLETTER_KEY = 'NEWSLETTER_IMAGE';
@@ -113,6 +119,32 @@ class M4pCoreLogoMark
         $file = self::langFile($key, $idLang);
 
         return $file !== '' ? self::DIR . $file : '';
+    }
+
+    /**
+     * Moves the switch between the sign and the full logo away from the width of the theme stylesheet. The low
+     * header keeps the sign at every width.
+     *
+     * @return string a style element, empty without a sign or at the width of the theme stylesheet
+     */
+    public static function widthCss(): string
+    {
+        $width = (int) M4pCoreSettings::get(self::WIDTH_KEY, self::DEFAULT_WIDTH);
+        if ($width === self::THEME_WIDTH || self::url() === '') {
+            return '';
+        }
+
+        if ($width < self::THEME_WIDTH) {
+            $css = '@media (min-width:' . $width . 'px) and (max-width:' . (self::THEME_WIDTH - 0.02) . 'px){'
+                . '.hd:not(.compact) .hd-logo--mark .hd-logo-d{display:block}'
+                . '.hd:not(.compact) .hd-logo--mark .hd-logo-m{display:none}}';
+        } else {
+            $css = '@media (min-width:' . self::THEME_WIDTH . 'px) and (max-width:' . ($width - 0.02) . 'px){'
+                . '.hd .hd-logo--mark .hd-logo-d{display:none}'
+                . '.hd .hd-logo--mark .hd-logo-m{display:block;height:34px}}';
+        }
+
+        return '<style id="m4p-core-logo">' . $css . '</style>';
     }
 
     public static function url(string $key = self::KEY): string

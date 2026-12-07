@@ -213,6 +213,8 @@ class M4pCoreSections
                         'hint' => $module->trans('{cutoff} shows the order cut-off. Empty: the standard text without net prices.', [], 'Modules.M4pcore.Admin')],
                     ['key' => 'HEADER_COMPACT', 'label' => $module->trans('Low header after scrolling', [], 'Modules.M4pcore.Admin'), 'type' => 'switch', 'default' => 1,
                         'hint' => $module->trans('On phones. On computers the header stays the same after scrolling.', [], 'Modules.M4pcore.Admin')],
+                    ['key' => 'HEADER_SEARCH_FOLD', 'label' => $module->trans('Search field folds in the low header', [], 'Modules.M4pcore.Admin'), 'type' => 'switch', 'default' => 1,
+                        'hint' => $module->trans('On phones the search field hides after scrolling and the magnifier in the header opens it. Works with the low header on.', [], 'Modules.M4pcore.Admin')],
                     ['key' => 'HEADER_SCRIM', 'label' => $module->trans('Dim the page under the category panel', [], 'Modules.M4pcore.Admin'), 'type' => 'switch', 'default' => 1],
                     ['key' => 'MEGA_PROMO', 'label' => $module->trans('Recommended product in the category panel', [], 'Modules.M4pcore.Admin'), 'type' => 'switch', 'default' => 1],
                     ['key' => 'CATEGORY_TILES', 'label' => $module->trans('Subcategory tiles on the category page', [], 'Modules.M4pcore.Admin'), 'type' => 'select',
@@ -225,6 +227,9 @@ class M4pCoreSections
                         'accept' => '.png,.webp,.jpg,.jpeg', 'store' => 'logo_mark',
                         'hint' => $module->trans('PNG, WebP or JPG, about 80 × 68 px. Without it the normal logo is shown.', [], 'Modules.M4pcore.Admin')],
                     ['key' => 'LOGO_MARK_REMOVE', 'label' => $module->trans('Remove the logo sign', [], 'Modules.M4pcore.Admin'), 'type' => 'switch', 'default' => 0],
+                    ['key' => M4pCoreLogoMark::WIDTH_KEY, 'label' => $module->trans('Full logo from the screen width, in pixels', [], 'Modules.M4pcore.Admin'), 'type' => 'number',
+                        'default' => M4pCoreLogoMark::DEFAULT_WIDTH, 'min' => 0, 'max' => 1920,
+                        'hint' => $module->trans('Narrower screens show the logo sign. 992: phones and tablets, 720: phones only, 0: the sign only in the low header.', [], 'Modules.M4pcore.Admin')],
                 ],
             ],
             'home_featured' => [

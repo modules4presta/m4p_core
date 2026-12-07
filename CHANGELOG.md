@@ -4,6 +4,16 @@ All notable changes to this module are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the module uses
 [semantic versioning](https://semver.org/).
 
+## [1.30.0] - 2026-12-07
+
+### Added
+
+- "Header": the screen width from which the header shows the full logo instead of the logo sign. Narrower screens
+  show the sign; the low header after scrolling shows it at every width. Default 992 px (Bootstrap `lg`): phones
+  and tablets show the sign.
+- "Header": switch for the search field folding in the low header. On phones the field hides after scrolling and
+  a magnifier in the header opens it. On by default.
+
 ## [1.29.1] - 2026-12-04
 
 ### Fixed

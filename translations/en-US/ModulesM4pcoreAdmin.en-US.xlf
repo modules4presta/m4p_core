@@ -574,6 +574,14 @@
         <source>On phones. On computers the header stays the same after scrolling.</source>
         <target>On phones. On computers the header stays the same after scrolling.</target>
       </trans-unit>
+      <trans-unit id="bd7304cbf018877578ac8ae8df3b826f">
+        <source>Search field folds in the low header</source>
+        <target>Search field folds in the low header</target>
+      </trans-unit>
+      <trans-unit id="0f1bda48af72352c40fd5d2d11813487">
+        <source>On phones the search field hides after scrolling and the magnifier in the header opens it. Works with the low header on.</source>
+        <target>On phones the search field hides after scrolling and the magnifier in the header opens it. Works with the low header on.</target>
+      </trans-unit>
       <trans-unit id="5b9d80095ce9acd05bd080c010275e94">
         <source>Dim the page under the category panel</source>
         <target>Dim the page under the category panel</target>
