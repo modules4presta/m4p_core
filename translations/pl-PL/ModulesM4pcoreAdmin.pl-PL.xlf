@@ -574,6 +574,14 @@
         <source>On phones. On computers the header stays the same after scrolling.</source>
         <target>Na telefonach. Na komputerze nagłówek po przewinięciu się nie zmienia.</target>
       </trans-unit>
+      <trans-unit id="bd7304cbf018877578ac8ae8df3b826f">
+        <source>Search field folds in the low header</source>
+        <target>Zwijana wyszukiwarka w niskim nagłówku</target>
+      </trans-unit>
+      <trans-unit id="0f1bda48af72352c40fd5d2d11813487">
+        <source>On phones the search field hides after scrolling and the magnifier in the header opens it. Works with the low header on.</source>
+        <target>Na telefonach pole wyszukiwania chowa się po przewinięciu, a lupa w nagłówku je otwiera. Działa przy włączonym niskim nagłówku.</target>
+      </trans-unit>
       <trans-unit id="5b9d80095ce9acd05bd080c010275e94">
         <source>Dim the page under the category panel</source>
         <target>Przyciemnienie strony pod panelem kategorii</target>
@@ -609,6 +617,14 @@
       <trans-unit id="d6878885ede88563cfa675b641d5c066">
         <source>Remove the logo sign</source>
         <target>Usuń znak logo</target>
+      </trans-unit>
+      <trans-unit id="33d568c8dbc5b548f3f283d1ad5c8146">
+        <source>Full logo from the screen width, in pixels</source>
+        <target>Pełne logo od szerokości ekranu, w pikselach</target>
+      </trans-unit>
+      <trans-unit id="291c3c982c2919730868cfe32ad425d2">
+        <source>Narrower screens show the logo sign. 992: phones and tablets, 720: phones only, 0: the sign only in the low header.</source>
+        <target>Węższe ekrany pokazują znak logo. 992: telefony i tablety, 720: tylko telefony, 0: znak tylko w niskim nagłówku.</target>
       </trans-unit>
       <trans-unit id="1f897556bf01dbee6b158548dfcbd931">
         <source>Home page: Featured</source>

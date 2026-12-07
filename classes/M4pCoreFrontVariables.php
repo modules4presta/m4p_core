@@ -155,6 +155,7 @@ class M4pCoreFrontVariables
         return [
             'strip' => (bool) $this->headerSetting('HEADER_STRIP', '1'),
             'compact' => (bool) $this->headerSetting('HEADER_COMPACT', '1'),
+            'search_fold' => (bool) $this->headerSetting('HEADER_SEARCH_FOLD', '1'),
             'after_add' => M4pCoreSettings::get('CART_AFTER_ADD', 'minicart') === 'modal' ? 'modal' : 'minicart',
             'strip_guest' => strtr($guestText, ['{cutoff}' => $cutoff]),
             'cutoff' => $cutoff,

@@ -71,7 +71,7 @@ them back if a restored database is missing them.
 | Addresses | module shop, support page |
 | Newsletter | page with the sending and unsubscribing rules, title, text and photo next to the sign-up form |
 | Delivery | order cut-off, delivery days |
-| Header | strip above the header and its texts for visitors and for the consumer view, low header after scrolling, dimmed page and recommended product in the category panel, subcategory tiles on the category page, pack-size feature, logo sign for phones |
+| Header | strip above the header and its texts for visitors and for the consumer view, low header after scrolling, dimmed page and recommended product in the category panel, subcategory tiles on the category page, pack-size feature, logo sign for phones and the screen width from which the full logo shows, search field folding in the low header |
 | Home page: Featured | label, title, description and link of the text tile that opens the Featured row |
 | Cart | after adding to the cart: open the mini cart or a window with a summary |
 | Windows | animation of the theme's windows: on or off, fade, grow or slide, opening time |

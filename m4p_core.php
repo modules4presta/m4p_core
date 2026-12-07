@@ -69,7 +69,7 @@ class M4p_Core extends Module
     {
         $this->name = 'm4p_core';
         $this->tab = 'administration';
-        $this->version = '1.29.1';
+        $this->version = '1.30.0';
         $this->author = 'Modules4Presta';
         $this->need_instance = 0;
         $this->ps_versions_compliancy = ['min' => '1.7.6.0', 'max' => _PS_VERSION_];
@@ -304,7 +304,7 @@ class M4p_Core extends Module
             'm4p_logo_mark_size' => M4pCoreLogoMark::size(M4pCoreLogoMark::KEY),
         ]);
 
-        return M4pCoreTheme::head() . M4pCoreMotion::head();
+        return M4pCoreTheme::head() . M4pCoreLogoMark::widthCss() . M4pCoreMotion::head();
     }
 
     /**
