@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="module" source-language="en-US" target-language="en-US" datatype="plaintext">
+    <body>
+      <trans-unit id="43183e955e3019bf7f8c942e016b7b13">
+        <source>VAT</source>
+        <target>VAT</target>
+      </trans-unit>
+      <trans-unit id="69db1ddc2a15253abb0a11beb1eae734">
+        <source>incl. VAT</source>
+        <target>incl. VAT</target>
+      </trans-unit>
+      <trans-unit id="ee5c5839980b47f1893220655a3de0fb">
+        <source>Pickup point</source>
+        <target>Pickup point</target>
+      </trans-unit>
+      <trans-unit id="aa86a02ddd6f6f52ec5d3ea18e0b37b0">
+        <source>Track the parcel</source>
+        <target>Track the parcel</target>
+      </trans-unit>
+      <trans-unit id="a240fa27925a635b08dc28c9e4f9216d">
+        <source>Order</source>
+        <target>Order</target>
+      </trans-unit>
+      <trans-unit id="2789bebf1e8cf0412a68d9f2b233a770">
+        <source>Attached file</source>
+        <target>Attached file</target>
+      </trans-unit>
+      <trans-unit id="ce26601dac0dea138b7295f02b7620a7">
+        <source>Customer</source>
+        <target>Customer</target>
+      </trans-unit>
+      <trans-unit id="4c2a8fe7eaf24721cc7a9f0175115bd4">
+        <source>Message</source>
+        <target>Message</target>
+      </trans-unit>
+      <trans-unit id="682cebb3ab990c44d9ab925002436216">
+        <source>Customer message</source>
+        <target>Customer message</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>
