@@ -38,6 +38,7 @@ require_once __DIR__ . '/classes/M4pCoreLocalNames.php';
 require_once __DIR__ . '/classes/M4pCoreOrderView.php';
 require_once __DIR__ . '/classes/M4pCoreWishlistView.php';
 require_once __DIR__ . '/classes/M4pCoreDiscountView.php';
+require_once __DIR__ . '/classes/M4pCoreMail.php';
 require_once __DIR__ . '/classes/M4pCoreSlipView.php';
 require_once __DIR__ . '/classes/M4pCoreMethodIcons.php';
 require_once __DIR__ . '/classes/M4pCoreCheckoutCountry.php';
@@ -58,6 +59,9 @@ class M4p_Core extends Module
     public const FRONT_HOOKS = ['displayHeader', 'filterCmsContent', 'actionObjectCmsAddAfter', 'actionObjectCmsUpdateAfter', 'actionFrontControllerSetVariables', 'displayM4pPrice', 'actionFrontControllerDetectContextCountryAfter',
         'actionFrontControllerInitAfter', 'actionEmailSendBefore', 'actionPresentProduct', 'actionPresentProductListing'];
 
+    /** Mail themes of the shop theme, the data of the mail footer and the image of each order line. */
+    public const MAIL_HOOKS = ['actionListMailThemes', 'actionGetExtraMailTemplateVars', 'actionPaymentModuleProductVarTplAfter'];
+
     public const CMS_FORM_HOOKS = [
         'actionCmsPageFormBuilderModifier',
         'actionAfterCreateCmsPageFormHandler',
@@ -69,7 +73,7 @@ class M4p_Core extends Module
     {
         $this->name = 'm4p_core';
         $this->tab = 'administration';
-        $this->version = '1.30.0';
+        $this->version = '1.31.0';
         $this->author = 'Modules4Presta';
         $this->need_instance = 0;
         $this->ps_versions_compliancy = ['min' => '1.7.6.0', 'max' => _PS_VERSION_];
@@ -88,7 +92,7 @@ class M4p_Core extends Module
     public function install(): bool
     {
         if (!parent::install() || !$this->installHook() || !$this->installTabs() || !$this->installFront()
-            || !$this->registerHook(self::IMAGE_HOOKS)) {
+            || !$this->registerHook(self::IMAGE_HOOKS) || !$this->registerHook(self::MAIL_HOOKS)) {
             return false;
         }
 
@@ -245,8 +249,36 @@ class M4p_Core extends Module
     public function hookActionEmailSendBefore(array $params): bool
     {
         M4pCoreLocalNames::applyToMail($params);
+        M4pCoreMail::addRecipient($params);
 
         return true;
+    }
+
+    /**
+     * @param array<string, mixed> $params
+     */
+    public function hookActionListMailThemes(array $params): void
+    {
+        M4pCoreMail::addThemeMailThemes($params['mailThemes']);
+    }
+
+    /**
+     * @param array<string, mixed> $params
+     */
+    public function hookActionGetExtraMailTemplateVars(array $params): void
+    {
+        $params['extra_template_vars'] = array_merge(
+            $params['extra_template_vars'],
+            M4pCoreMail::extraTemplateVars((string) $params['template'], (array) $params['template_vars'], (int) $params['id_lang'])
+        );
+    }
+
+    /**
+     * @param array<string, mixed> $params
+     */
+    public function hookActionPaymentModuleProductVarTplAfter(array $params): void
+    {
+        $params['product_var_tpl']['image_url'] = M4pCoreMail::productImageUrl((array) $params['product'], $this->context);
     }
 
     /**
