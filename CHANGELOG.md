@@ -4,6 +4,14 @@ All notable changes to this module are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the module uses
 [semantic versioning](https://semver.org/).
 
+## [1.31.1] - 2026-12-09
+
+### Changed
+
+- The labels m4p_core adds to e-mails (tax row, pickup point, parcel tracking link, order, attached file, customer,
+  message) come with the module's own Polish and English translations, so a shop without them in its database shows
+  them in the language of the e-mail.
+
 ## [1.31.0] - 2026-12-09
 
 ### Added

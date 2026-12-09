@@ -52,16 +52,16 @@ class M4pCoreMail
 
     /** Label – value rows of these mails that stay out when their value is empty: [label, domain, value]. */
     private const OPTIONAL_ROWS = [
-        'contact' => [['Email', 'Shop.Forms.Labels', '{email}'], ['Order', 'Emails.Body', '{order_name}'], ['Attached file', 'Emails.Body', '{attached_file}']],
-        'contact_form' => [['Order', 'Emails.Body', '{order_name}'], ['Product', 'Emails.Body', '{product_name}'], ['Attached file', 'Emails.Body', '{attached_file}']],
-        'new_order' => [['Customer', 'Emails.Body', '{firstname} {lastname}'], ['Email', 'Shop.Forms.Labels', '{email}'], ['Payment', 'Emails.Body', '{payment}'], ['Carrier', 'Emails.Body', '{carrier}']],
-        'm4p_manager_message' => [['Customer', 'Emails.Body', '{customer_name}'], ['Company', 'Shop.Forms.Labels', '{company}'], ['Email', 'Shop.Forms.Labels', '{customer_email}']],
+        'contact' => [['Email', 'Shop.Forms.Labels', '{email}'], ['Order', 'Modules.M4pcore.Shop', '{order_name}'], ['Attached file', 'Modules.M4pcore.Shop', '{attached_file}']],
+        'contact_form' => [['Order', 'Modules.M4pcore.Shop', '{order_name}'], ['Product', 'Emails.Body', '{product_name}'], ['Attached file', 'Modules.M4pcore.Shop', '{attached_file}']],
+        'new_order' => [['Customer', 'Modules.M4pcore.Shop', '{firstname} {lastname}'], ['Email', 'Shop.Forms.Labels', '{email}'], ['Payment', 'Emails.Body', '{payment}'], ['Carrier', 'Emails.Body', '{carrier}']],
+        'm4p_manager_message' => [['Customer', 'Modules.M4pcore.Shop', '{customer_name}'], ['Company', 'Shop.Forms.Labels', '{company}'], ['Email', 'Shop.Forms.Labels', '{customer_email}']],
     ];
 
     /** A message panel of these mails that stays out when the message is empty. */
     private const OPTIONAL_PANELS = [
-        'contact' => ['Message', 'Emails.Body', '{message}'],
-        'new_order' => ['Customer message', 'Emails.Body', '{message}'],
+        'contact' => ['Message', 'Modules.M4pcore.Shop', '{message}'],
+        'new_order' => ['Customer message', 'Modules.M4pcore.Shop', '{message}'],
     ];
 
     /** A totals row of these mails that stays out when the amount is zero. */
@@ -230,7 +230,7 @@ class M4pCoreMail
         $locale = (string) $language->locale;
         $translator = $context->getTranslator();
         $row = [
-            'label' => $taxExcluded ? $translator->trans('VAT', [], 'Emails.Body', $locale) : $translator->trans('incl. VAT', [], 'Emails.Body', $locale),
+            'label' => $taxExcluded ? $translator->trans('VAT', [], 'Modules.M4pcore.Shop', $locale) : $translator->trans('incl. VAT', [], 'Modules.M4pcore.Shop', $locale),
             'value' => (string) ($templateVars['{total_tax_paid}'] ?? ''),
             'included' => !$taxExcluded,
         ];
@@ -275,7 +275,7 @@ class M4pCoreMail
         $destination = $pickup ? self::pickupLines() : self::deliveryLines((int) $order->id_address_delivery);
         if ($destination) {
             $rows[] = [
-                'label' => $pickup ? $translator->trans('Pickup point', [], 'Emails.Body', $locale) : $translator->trans('Delivery address', [], 'Emails.Body', $locale),
+                'label' => $pickup ? $translator->trans('Pickup point', [], 'Modules.M4pcore.Shop', $locale) : $translator->trans('Delivery address', [], 'Emails.Body', $locale),
                 'value' => implode("\n", $destination),
                 'lines' => $destination,
             ];
@@ -283,7 +283,7 @@ class M4pCoreMail
         $tracking = [
             'rows' => $rows,
             'link' => $number !== '' && Validate::isAbsoluteUrl($followup) ? $followup : '',
-            'link_label' => $translator->trans('Track the parcel', [], 'Emails.Body', $locale),
+            'link_label' => $translator->trans('Track the parcel', [], 'Modules.M4pcore.Shop', $locale),
         ];
         if (!$rows) {
             return ['{m4p_tracking}' => '', '{m4p_tracking_txt}' => ''];
