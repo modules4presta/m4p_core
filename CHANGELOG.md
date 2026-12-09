@@ -4,6 +4,23 @@ All notable changes to this module are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the module uses
 [semantic versioning](https://semver.org/).
 
+## [1.31.0] - 2026-12-09
+
+### Added
+
+- E-mails of the M4P theme: the mail themes the shop theme carries in `mails/_theme/` are listed in Design > E-mail
+  theme and by `prestashop:mail:generate`.
+- Mail variables for every e-mail: `{shop_email}`, `{shop_phone}`, `{shop_contact_url}`, `{shop_address_line}`
+  and `{shop_logo_light}` (the light logo of the recipient's language), and the footer contact block and the light
+  logo as slots the theme renders from its partials; the status icons of the theme as slots.
+- Shipping mails (`shipped`, `in_transit`): the carrier, the tracking number with the tracking link when the carrier
+  has one, and where the order goes – the delivery address without phone, or for a carrier with the warehouse icon the
+  pickup point. When the pickup point is the company address, the footer of that mail leaves the address out.
+- Footer sentence with the recipient address: `{recipient_email}` (first recipient, escaped) and the slots that show it, set on `actionEmailSendBefore`.
+- Company data: "Pickup point address" for the shipping mails; empty, the company address is used.
+- Order confirmation: the image of each order line (`image_url` of the product list partial) and the tax row – added
+  to the subtotal for prices without tax, "incl. VAT" under the total for prices with tax.
+
 ## [1.30.0] - 2026-12-07
 
 ### Added

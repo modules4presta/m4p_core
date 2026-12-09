@@ -75,6 +75,8 @@ class M4pCoreSections
                 'fields' => [
                     ['key' => 'COMPANY_NAME', 'lang' => true, 'label' => $module->trans('Legal name', [], 'Modules.M4pcore.Admin'), 'type' => 'text'],
                     ['key' => 'COMPANY_ADDRESS', 'label' => $module->trans('Address', [], 'Modules.M4pcore.Admin'), 'type' => 'textarea'],
+                    ['key' => 'PICKUP_ADDRESS', 'label' => $module->trans('Pickup point address', [], 'Modules.M4pcore.Admin'), 'type' => 'textarea',
+                        'hint' => $module->trans('Shown in the shipping e-mails of orders whose carrier has the warehouse icon. Empty: the company address.', [], 'Modules.M4pcore.Admin')],
                     ['key' => 'COMPANY_TAX_ID', 'label' => $module->trans('Tax number', [], 'Modules.M4pcore.Admin'), 'type' => 'text'],
                     ['key' => 'COMPANY_KRS', 'label' => $module->trans('Court register number (KRS)', [], 'Modules.M4pcore.Admin'), 'type' => 'text'],
                     ['key' => 'COMPANY_COURT', 'label' => $module->trans('Registry court', [], 'Modules.M4pcore.Admin'), 'type' => 'text'],

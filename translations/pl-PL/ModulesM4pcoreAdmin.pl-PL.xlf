@@ -970,6 +970,14 @@
         <source>Theme: shape and effects</source>
         <target>Motyw: kształt i efekty</target>
       </trans-unit>
+      <trans-unit id="6bb76bf709d12cdb56a1c8ef78bf81be">
+        <source>Pickup point address</source>
+        <target>Adres punktu odbioru</target>
+      </trans-unit>
+      <trans-unit id="9f2fb5de157725c7de1e25daf4af76da">
+        <source>Shown in the shipping e-mails of orders whose carrier has the warehouse icon. Empty: the company address.</source>
+        <target>Widoczny w mailach o wysyłce zamówień, których przewoźnik ma ikonę magazynu. Puste: adres firmy.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
