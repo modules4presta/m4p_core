@@ -11,6 +11,8 @@ All notable changes to this module are documented here. The format follows
 - A fresh install adds the newsletter photo, the hours of the sales desk (Monday to Friday, 8:00–16:00) and Polish
   names of the footer link blocks and the CMS pages that PrestaShop installs in English; nothing set before is
   changed.
+- A fresh install adds the search results page to the filter template of ps_facetedsearch while it still has the
+  pages PrestaShop installs, so the search results show the filters in the left column.
 
 ### Changed
 

@@ -36,6 +36,9 @@ class M4pCoreSeed
         'Secure payment' => ['Bezpieczne płatności', 'bezpieczne-platnosci'],
     ];
 
+    /** Pages of the filter template ps_facetedsearch installs; the search results page is not among them. */
+    private const FACET_DEFAULT_PAGES = ['best-sales', 'category', 'manufacturer', 'new-products', 'prices-drop', 'supplier'];
+
     public static function run(): void
     {
         M4pCoreLogoMark::seed(__DIR__ . '/../views/img/seed/newsletter.jpg', M4pCoreLogoMark::NEWSLETTER_KEY);
@@ -48,6 +51,53 @@ class M4pCoreSeed
         if ($idPolish > 0) {
             self::polishFooter($idPolish);
         }
+
+        self::filtersOnSearch();
+    }
+
+    /**
+     * The theme shows the filters in the left column of the search results too; only a filter
+     * template still on the pages ps_facetedsearch installs gets the search page.
+     */
+    private static function filtersOnSearch(): void
+    {
+        if (!Module::isInstalled('ps_facetedsearch')) {
+            return;
+        }
+        $faceted = Module::getInstanceByName('ps_facetedsearch');
+        if (!$faceted || !method_exists($faceted, 'buildLayeredCategories')) {
+            return;
+        }
+
+        $db = Db::getInstance();
+        $changed = false;
+        foreach ($db->executeS('SELECT id_layered_filter, filters FROM ' . _DB_PREFIX_ . 'layered_filter') ?: [] as $row) {
+            $filters = unserialize((string) $row['filters'], ['allowed_classes' => false]);
+            if (!is_array($filters) || !self::hasDefaultPages($filters['controllers'] ?? null)) {
+                continue;
+            }
+            $filters['controllers'][] = 'search';
+            $db->update('layered_filter', ['filters' => pSQL(serialize($filters))], 'id_layered_filter = ' . (int) $row['id_layered_filter']);
+            $changed = true;
+        }
+
+        if ($changed) {
+            $faceted->buildLayeredCategories();
+            $faceted->invalidateLayeredFilterBlockCache();
+        }
+    }
+
+    /**
+     * @param mixed $pages
+     */
+    private static function hasDefaultPages($pages): bool
+    {
+        if (!is_array($pages)) {
+            return false;
+        }
+        sort($pages);
+
+        return $pages === self::FACET_DEFAULT_PAGES;
     }
 
     private static function polishFooter(int $idLang): void
