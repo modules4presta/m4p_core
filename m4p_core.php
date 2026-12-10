@@ -63,6 +63,8 @@ class M4p_Core extends Module
     /** Mail themes of the shop theme, the data of the mail footer and the image of each order line. */
     public const MAIL_HOOKS = ['actionListMailThemes', 'actionGetExtraMailTemplateVars', 'actionPaymentModuleProductVarTplAfter'];
 
+    private const INSTALL_TIME_LIMIT = 300;
+
     public const CMS_FORM_HOOKS = [
         'actionCmsPageFormBuilderModifier',
         'actionAfterCreateCmsPageFormHandler',
@@ -92,6 +94,8 @@ class M4p_Core extends Module
 
     public function install(): bool
     {
+        $this->extendTimeLimit();
+
         if (!parent::install() || !$this->installHook() || !$this->installTabs() || !$this->installFront()
             || !$this->registerHook(self::IMAGE_HOOKS) || !$this->registerHook(self::MAIL_HOOKS)) {
             return false;
@@ -101,6 +105,20 @@ class M4p_Core extends Module
         M4pCoreSeed::run();
 
         return true;
+    }
+
+    /**
+     * The theme installs m4p_core first and all its other modules in the same request,
+     * which can outlast a 30-second limit; set_time_limit() restarts the count.
+     */
+    private function extendTimeLimit(): void
+    {
+        $limitSeconds = (int) ini_get('max_execution_time');
+        if ($limitSeconds === 0 || $limitSeconds >= self::INSTALL_TIME_LIMIT || !function_exists('set_time_limit')) {
+            return;
+        }
+
+        @set_time_limit(self::INSTALL_TIME_LIMIT);
     }
 
     /**

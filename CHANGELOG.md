@@ -12,6 +12,11 @@ All notable changes to this module are documented here. The format follows
   names of the footer link blocks and the CMS pages that PrestaShop installs in English; nothing set before is
   changed.
 
+### Changed
+
+- Installing m4p_core gives the rest of the request up to 300 seconds, so **Use this theme** installs all theme
+  modules on a server with a 30-second PHP time limit.
+
 ## [1.31.1] - 2026-12-09
 
 ### Changed
