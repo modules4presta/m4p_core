@@ -4,6 +4,14 @@ All notable changes to this module are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the module uses
 [semantic versioning](https://semver.org/).
 
+## [1.32.0] - 2026-12-10
+
+### Added
+
+- A fresh install adds the newsletter photo, the hours of the sales desk (Monday to Friday, 8:00–16:00) and Polish
+  names of the footer link blocks and the CMS pages that PrestaShop installs in English; nothing set before is
+  changed.
+
 ## [1.31.1] - 2026-12-09
 
 ### Changed

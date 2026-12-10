@@ -42,6 +42,7 @@ require_once __DIR__ . '/classes/M4pCoreMail.php';
 require_once __DIR__ . '/classes/M4pCoreSlipView.php';
 require_once __DIR__ . '/classes/M4pCoreMethodIcons.php';
 require_once __DIR__ . '/classes/M4pCoreCheckoutCountry.php';
+require_once __DIR__ . '/classes/M4pCoreSeed.php';
 require_once __DIR__ . '/classes/M4pCoreCheckoutAddress.php';
 
 class M4p_Core extends Module
@@ -73,7 +74,7 @@ class M4p_Core extends Module
     {
         $this->name = 'm4p_core';
         $this->tab = 'administration';
-        $this->version = '1.31.1';
+        $this->version = '1.32.0';
         $this->author = 'Modules4Presta';
         $this->need_instance = 0;
         $this->ps_versions_compliancy = ['min' => '1.7.6.0', 'max' => _PS_VERSION_];
@@ -97,6 +98,7 @@ class M4p_Core extends Module
         }
 
         Configuration::updateGlobalValue(M4pCoreSettings::SCHEMA_KEY, M4pCoreSettings::SCHEMA);
+        M4pCoreSeed::run();
 
         return true;
     }
