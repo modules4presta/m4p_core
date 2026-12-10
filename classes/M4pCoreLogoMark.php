@@ -175,6 +175,35 @@ class M4pCoreLogoMark
     /**
      * @param array<string, mixed> $upload
      */
+    /**
+     * Copies a file shipped with the module in as the image of a setting that has none yet.
+     *
+     * @return bool false when the file is not an image the field accepts
+     */
+    public static function seed(string $path, string $key): bool
+    {
+        if ((string) M4pCoreSettings::get($key, '') !== '') {
+            return true;
+        }
+
+        $mime = (string) (new finfo(FILEINFO_MIME_TYPE))->file($path);
+        if (!isset(self::TYPES[$mime]) || @getimagesize($path) === false || filesize($path) > self::MAX_BYTES) {
+            return false;
+        }
+
+        $dir = _PS_IMG_DIR_ . self::DIR;
+        if (!is_dir($dir) && !mkdir($dir, 0755, true)) {
+            return false;
+        }
+        if (!is_file($dir . 'index.php')) {
+            copy(_PS_IMG_DIR_ . 'index.php', $dir . 'index.php');
+        }
+
+        $file = (self::PREFIX[$key] ?? 'logo') . '-' . substr(sha1_file($path), 0, 12) . '.' . self::TYPES[$mime];
+
+        return copy($path, $dir . $file) && M4pCoreSettings::set($key, $file);
+    }
+
     private static function store(array $upload, string $key, ?int $idLang = null): bool
     {
         $tmp = (string) ($upload['tmp_name'] ?? '');

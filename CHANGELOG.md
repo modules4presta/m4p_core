@@ -4,6 +4,21 @@ All notable changes to this module are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the module uses
 [semantic versioning](https://semver.org/).
 
+## [1.32.0] - 2026-12-10
+
+### Added
+
+- A fresh install adds the newsletter photo, the hours of the sales desk (Monday to Friday, 8:00–16:00) and Polish
+  names of the footer link blocks and the CMS pages that PrestaShop installs in English; nothing set before is
+  changed.
+- A fresh install adds the search results page to the filter template of ps_facetedsearch while it still has the
+  pages PrestaShop installs, so the search results show the filters in the left column.
+
+### Changed
+
+- Installing m4p_core gives the rest of the request up to 300 seconds, so **Use this theme** installs all theme
+  modules on a server with a 30-second PHP time limit.
+
 ## [1.31.1] - 2026-12-09
 
 ### Changed
