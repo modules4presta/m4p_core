@@ -15,7 +15,8 @@ if (!defined('_PS_VERSION_')) {
 /**
  * Reads and writes the settings the Modules4Presta modules share. Every value is
  * one row in `configuration` under the `M4P_CORE_` prefix, stored for the shop
- * being edited, so a multistore keeps one set per shop.
+ * being edited, so a multistore keeps one set per shop. A switch field with `core`
+ * reads and writes that PrestaShop key instead, so the two settings pages never disagree.
  */
 class M4pCoreSettings
 {
@@ -64,6 +65,22 @@ class M4pCoreSettings
     }
 
     /**
+     * @param string $configKey full PrestaShop key, such as PS_DETECT_COUNTRY
+     * @param mixed $value
+     *
+     * @return bool
+     */
+    private static function setCore(string $configKey, $value): bool
+    {
+        $idShop = null;
+        if (Shop::isFeatureActive() && Shop::getContext() !== Shop::CONTEXT_SHOP) {
+            $idShop = (int) Context::getContext()->shop->id;
+        }
+
+        return Configuration::updateValue($configKey, $value, false, null, $idShop);
+    }
+
+    /**
      * Name of the shop these settings belong to: the one the multistore selector shows
      * while it is in use, the shop name from the front office otherwise.
      *
@@ -103,6 +120,11 @@ class M4pCoreSettings
     {
         $out = [];
         foreach ($section['fields'] ?? [] as $field) {
+            if (!empty($field['core'])) {
+                $value = Configuration::get((string) $field['core']);
+                $out[$field['key']] = $value === false || $value === null || $value === '' ? ($field['default'] ?? '') : $value;
+                continue;
+            }
             if (empty($field['lang'])) {
                 $out[$field['key']] = self::get($field['key'], $field['default'] ?? '');
                 continue;
@@ -135,6 +157,11 @@ class M4pCoreSettings
             $key = (string) $field['key'];
             $type = (string) ($field['type'] ?? 'text');
             $raw = $input[$key] ?? null;
+
+            if ($type === 'switch' && !empty($field['core'])) {
+                self::setCore((string) $field['core'], empty($raw) ? 0 : 1);
+                continue;
+            }
 
             if ($type === 'switch') {
                 self::set($key, empty($raw) ? 0 : 1);

@@ -61,6 +61,9 @@ class M4pCoreSections
                     ['key' => 'B2B_GROUPS', 'label' => $module->trans('Company customer groups', [], 'Modules.M4pcore.Admin'), 'type' => 'days',
                         'default' => implode(',', M4pCoreShopMode::defaultCompanyGroups()), 'options' => self::customerGroups(),
                         'hint' => $module->trans('With "Companies and consumers": customers in these groups see the company view, everyone else the consumer view.', [], 'Modules.M4pcore.Admin')],
+                    ['key' => 'DETECT_COUNTRY', 'core' => 'PS_DETECT_COUNTRY', 'label' => $module->trans('Country from the browser language', [], 'Modules.M4pcore.Admin'),
+                        'type' => 'switch', 'default' => 0,
+                        'hint' => $module->trans('Off: until a customer gives an address, prices and taxes are those of the shop country. On: a visitor whose browser is set to another country, for example English (United States), sees the prices of that country, without the shop VAT. The same switch as in International › Localization.', [], 'Modules.M4pcore.Admin')],
                 ],
             ],
             'company' => [

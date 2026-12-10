@@ -978,6 +978,14 @@
         <source>Shown in the shipping e-mails of orders whose carrier has the warehouse icon. Empty: the company address.</source>
         <target>Widoczny w mailach o wysyłce zamówień, których przewoźnik ma ikonę magazynu. Puste: adres firmy.</target>
       </trans-unit>
+      <trans-unit id="64ce79814b98c6456c0b6cdbfa9f9a61">
+        <source>Country from the browser language</source>
+        <target>Kraj z języka przeglądarki</target>
+      </trans-unit>
+      <trans-unit id="a75166eaad9e6ed02dd32cfb6db5bf7a">
+        <source>Off: until a customer gives an address, prices and taxes are those of the shop country. On: a visitor whose browser is set to another country, for example English (United States), sees the prices of that country, without the shop VAT. The same switch as in International › Localization.</source>
+        <target>Wyłączone: dopóki klient nie poda adresu, ceny i podatki są liczone dla kraju sklepu. Włączone: odwiedzający z przeglądarką ustawioną na inny kraj, np. angielski (Stany Zjednoczone), widzi ceny tego kraju, bez VAT sklepu. To samo ustawienie co w Międzynarodowe › Lokalizacja.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

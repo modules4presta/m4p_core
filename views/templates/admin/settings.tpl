@@ -130,7 +130,7 @@
             <p class="help-block">{l s='This value does not fit the field, so the previous one was kept.' d='Modules.M4pcore.Admin'}</p>
           {/if}
           {if isset($field.hint)}<p class="help-block">{$field.hint|escape:'html':'UTF-8'}</p>{/if}
-          <p class="help-block"><code>{if isset($field.token)}--{$field.token|escape:'html':'UTF-8'} · {/if}{'M4P_CORE_'|cat:$field.key|escape:'html':'UTF-8'}</code></p>
+          <p class="help-block"><code>{if isset($field.token)}--{$field.token|escape:'html':'UTF-8'} · {/if}{if !empty($field.core)}{$field.core|escape:'html':'UTF-8'}{else}{'M4P_CORE_'|cat:$field.key|escape:'html':'UTF-8'}{/if}</code></p>
         </div>
       {/foreach}
 

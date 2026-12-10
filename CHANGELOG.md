@@ -4,6 +4,14 @@ All notable changes to this module are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the module uses
 [semantic versioning](https://semver.org/).
 
+## [1.33.0] - 2026-12-11
+
+### Added
+
+- **Sales model › Country from the browser language**: switches PrestaShop's detection of the visitor's country from
+  the browser language (the same setting as International › Localization). Off, a visitor sees the prices and taxes
+  of the shop country until they give an address.
+
 ## [1.32.0] - 2026-12-10
 
 ### Added
