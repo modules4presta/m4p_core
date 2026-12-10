@@ -970,6 +970,14 @@
         <source>Shown in the shipping e-mails of orders whose carrier has the warehouse icon. Empty: the company address.</source>
         <target>Shown in the shipping e-mails of orders whose carrier has the warehouse icon. Empty: the company address.</target>
       </trans-unit>
+      <trans-unit id="64ce79814b98c6456c0b6cdbfa9f9a61">
+        <source>Country from the browser language</source>
+        <target>Country from the browser language</target>
+      </trans-unit>
+      <trans-unit id="a75166eaad9e6ed02dd32cfb6db5bf7a">
+        <source>Off: until a customer gives an address, prices and taxes are those of the shop country. On: a visitor whose browser is set to another country, for example English (United States), sees the prices of that country, without the shop VAT. The same switch as in International › Localization.</source>
+        <target>Off: until a customer gives an address, prices and taxes are those of the shop country. On: a visitor whose browser is set to another country, for example English (United States), sees the prices of that country, without the shop VAT. The same switch as in International › Localization.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
