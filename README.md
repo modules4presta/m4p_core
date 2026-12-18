@@ -42,6 +42,7 @@ it, it falls back to its own value, key by key.
 - **Dates in the shop language** – dates in the account, orders, discounts and wish lists follow the date format of the language
 - **Product image limit** – the original and every thumbnail fitted in a file size after each upload and thumbnail regeneration
 - **Overview page** – how complete each section is and which modules of the family are installed
+- **Updates page** – the installed and the latest versions of the M4P theme and its modules, from a signed list published with each theme release
 
 ### When the module is uninstalled
 
@@ -55,8 +56,9 @@ the meantime.
 |---|---|
 | **M4P → Overview** | shop being edited, number of stored values, settings version, whether the hook is ready, how complete each section is, and which modules of the family are installed |
 | **M4P → Shared settings** | the sections, one at a time: a list on the left, the fields of the chosen section on the right |
+| **M4P → Updates** | the M4P theme and each of its modules with the installed and the latest version, links to the changes and the zip of each update, the switch for the check |
 
-The module's own configuration page holds nothing but links to those two and a button that adds
+The module's own configuration page holds nothing but links to those pages and a button that adds
 them back if a restored database is missing them.
 
 ## Sections it ships
@@ -66,6 +68,7 @@ them back if a restored database is missing them.
 | Sales model | the shop sells to companies (B2B), consumers (B2C, default) or both; the customer groups with the company view |
 | Company data | legal name, address, tax number, court register number, registry court, share capital, veterinary approval number, phone, e-mail, opening hours, privacy policy page |
 | Sales department | phone, weekly hours, e-mail – shown in the header strip, the footer and m4p_contactwidget |
+| Screen widths | the widths the M4P modules lay out by (name and starting width, 2 to 6; default Phone from 0, Tablet from 720 px, Computer from 1200 px) – one list for every shop |
 | Footer | light logo, payment methods, delivery, pickup |
 | Measurement | Google Tag Manager container, report events, `utm_source` for outbound links |
 | Addresses | module shop, support page |
@@ -210,6 +213,37 @@ carries fewer keys.
 `M4P_CORE_SCHEMA` holds the version of the settings. A module that needs a given shape compares
 against it before trusting the keys.
 
+## Screen widths
+
+**Shared settings › Screen widths** keeps one list for all shops in the global key `M4P_CORE_BREAKPOINTS`: a JSON
+array of `{"key", "label", "min"}` sorted by `min` (px). The first width starts at 0, the widths differ, there are 2 to 6
+of them and a name has up to 32 characters. The defaults follow the M4P theme layout: Phone from 0, Tablet from 720 px
+(header, grids and footer switch there), Computer from 1200 px (full header labels, the wide gutter).
+
+A module reads it through the class, which returns the defaults when the value is missing or broken:
+
+```php
+if (Module::isEnabled('m4p_core') && Module::getInstanceByName('m4p_core') && class_exists('M4pCoreBreakpoints')) {
+    $widths = M4pCoreBreakpoints::all(); // [['key' => 'phone', 'label' => 'Telefon', 'min' => 0], …]
+}
+```
+
+`key` stays the same when a width is renamed, so a module stores its own values per `key`.
+
+## Checking for updates
+
+Once a day, when someone opens the dashboard, the module list or an M4P page, the module downloads
+`m4p-manifest.json` and its signature from the latest release of the
+[M4P theme](https://github.com/modules4presta/Prestashop-B2B-B2C-Theme/releases/latest). The list holds the
+version, zip address and SHA-256 of the theme and of each module bundled with it. It is used only when its
+Ed25519 signature matches a key in `M4pCoreUpdates::PUBLIC_KEYS` and it is not older than the list accepted
+before.
+
+- The request sends nothing about the shop: no address, versions or identifiers.
+- A newer version shows on **M4P → Updates** and as a notice on the dashboard, the module list and the M4P pages, for employees who can open the Updates page.
+- Updating is manual for now: the page links to the changes, the zip and the [update steps](https://github.com/modules4presta/Prestashop-B2B-B2C-Theme#updating).
+- The check needs the cURL and sodium extensions of PHP and outgoing HTTPS to github.com; it is switched off on **M4P → Updates**.
+
 ## Compatibility
 
 | | |
@@ -222,7 +256,7 @@ against it before trusting the keys.
 
 The module overrides `Group::getPriceDisplayMethod()`: in the consumer view of the sales model the storefront
 shows gross prices whatever the customer group says; the back office keeps the group setting. It overrides `Carrier::__construct()` for the storefront names above. It adds two tables,
-for the date and the layout of CMS pages, and an **M4P** menu with two pages in the back office.
+for the date and the layout of CMS pages, and an **M4P** menu with three pages in the back office.
 
 ## Installation
 

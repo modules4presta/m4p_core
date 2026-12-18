@@ -4,6 +4,23 @@ All notable changes to this module are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the module uses
 [semantic versioning](https://semver.org/).
 
+## [1.35.0] - 2026-12-12
+
+### Added
+
+- **Shared settings › Screen widths**: the screen widths the M4P modules lay out by, e.g. the position of a floating
+  button – a name and a starting width each, from 2 to 6, one list for every shop (`M4P_CORE_BREAKPOINTS`). Defaults:
+  Phone from 0, Tablet from 720 px, Computer from 1200 px. Modules read it with `M4pCoreBreakpoints::all()`.
+
+## [1.34.0] - 2026-12-12
+
+### Added
+
+- **M4P › Updates**: the installed and the latest version of the M4P theme and of each module bundled with it, with
+  links to the changes and the zip of each update. The list comes once a day from the latest theme release on GitHub
+  and is used only with a valid signature; the request sends nothing about the shop. The check can be switched off.
+- A notice about new versions on the dashboard, the module list and the M4P pages.
+
 ## [1.33.0] - 2026-12-11
 
 ### Added

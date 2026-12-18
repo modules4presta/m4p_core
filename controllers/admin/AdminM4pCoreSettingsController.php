@@ -13,6 +13,9 @@ class AdminM4pCoreSettingsController extends ModuleAdminController
     /** @var string[] keys of the fields that were refused */
     private $refused = [];
 
+    /** @var array<string, string> key => what to fix, for the fields that say more than "refused" */
+    private $fieldErrors = [];
+
     public function __construct()
     {
         $this->bootstrap = true;
@@ -25,8 +28,8 @@ class AdminM4pCoreSettingsController extends ModuleAdminController
     {
         parent::setMedia($isNewTheme);
 
-        $this->addCSS(_MODULE_DIR_ . 'm4p_core/views/css/admin.css');
-        $this->addJS(_MODULE_DIR_ . 'm4p_core/views/js/admin.js');
+        $this->addCSS(_MODULE_DIR_ . 'm4p_core/views/css/admin.css?v=' . filemtime(_PS_MODULE_DIR_ . 'm4p_core/views/css/admin.css'));
+        $this->addJS(_MODULE_DIR_ . 'm4p_core/views/js/admin.js?v=' . filemtime(_PS_MODULE_DIR_ . 'm4p_core/views/js/admin.js'));
     }
 
     public function initPageHeaderToolbar(): void
@@ -85,6 +88,9 @@ class AdminM4pCoreSettingsController extends ModuleAdminController
             }
         }
         $this->refused = $result['refused'];
+        foreach ($result['errors'] as $key => $code) {
+            $this->fieldErrors[$key] = $this->breakpointsError($code);
+        }
         $changed = $this->alsoChanged($section, $result);
 
         if (strpos($id, 'theme_') === 0) {
@@ -116,6 +122,22 @@ class AdminM4pCoreSettingsController extends ModuleAdminController
         }
     }
 
+    private function breakpointsError(string $code): string
+    {
+        switch ($code) {
+            case M4pCoreBreakpoints::ERROR_COUNT:
+                return $this->trans('Keep from 2 to 6 widths.', [], 'Modules.M4pcore.Admin');
+            case M4pCoreBreakpoints::ERROR_LABEL:
+                return $this->trans('Give every width a name of up to 32 characters, without the characters < > = { }.', [], 'Modules.M4pcore.Admin');
+            case M4pCoreBreakpoints::ERROR_WIDTH:
+                return $this->trans('Enter every width as a whole number of pixels from 0 to 3840.', [], 'Modules.M4pcore.Admin');
+            case M4pCoreBreakpoints::ERROR_FIRST:
+                return $this->trans('The first width has to start at 0 px.', [], 'Modules.M4pcore.Admin');
+            default:
+                return $this->trans('Two widths start at the same number of pixels – change one of them.', [], 'Modules.M4pcore.Admin');
+        }
+    }
+
     /**
      * PrestaShop takes the tags out of a value while the request is read, so the
      * difference is only visible against the raw content of `$_POST`.
@@ -132,7 +154,7 @@ class AdminM4pCoreSettingsController extends ModuleAdminController
         foreach ($section['fields'] as $field) {
             $key = (string) $field['key'];
 
-            if (!empty($field['lang']) || in_array($field['type'] ?? 'text', ['switch', 'file', 'days', 'week'], true) || in_array($key, $result['refused'], true)) {
+            if (!empty($field['lang']) || in_array($field['type'] ?? 'text', ['switch', 'file', 'days', 'week', 'breakpoints'], true) || in_array($key, $result['refused'], true)) {
                 continue;
             }
 
@@ -218,11 +240,16 @@ class AdminM4pCoreSettingsController extends ModuleAdminController
 
         // A refused field shows the value that was sent, so it does not have to be typed again.
         $langFields = array_column(array_filter($section['fields'], static function (array $field): bool {
-            return !empty($field['lang']);
+            return !empty($field['lang']) || $field['type'] === 'breakpoints';
         }), 'key');
         foreach ($this->refused as $key) {
             $sent = Tools::getValue($key);
             $values[$key] = is_array($sent) && !in_array($key, $langFields, true) ? implode(',', $sent) : $sent;
+        }
+        foreach ($section['fields'] as $field) {
+            if ($field['type'] === 'breakpoints' && is_array($values[$field['key']])) {
+                unset($values[$field['key']]['_sent']);
+            }
         }
 
         $ticked = [];
@@ -270,6 +297,8 @@ class AdminM4pCoreSettingsController extends ModuleAdminController
             'm4p_base_link' => $this->module->pageLink(M4p_Core::TAB_SETTINGS),
             'm4p_shop' => M4pCoreSettings::shopName(),
             'm4p_refused' => $this->refused,
+            'm4p_field_errors' => $this->fieldErrors,
+            'm4p_breakpoints_max' => M4pCoreBreakpoints::MAX_ITEMS,
             'm4p_can_edit' => $this->access('edit'),
             'm4p_languages' => Language::getLanguages(false),
         ]);

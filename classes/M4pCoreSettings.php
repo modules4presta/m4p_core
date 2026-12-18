@@ -120,6 +120,10 @@ class M4pCoreSettings
     {
         $out = [];
         foreach ($section['fields'] ?? [] as $field) {
+            if (($field['type'] ?? '') === 'breakpoints') {
+                $out[$field['key']] = M4pCoreBreakpoints::all();
+                continue;
+            }
             if (!empty($field['core'])) {
                 $value = Configuration::get((string) $field['core']);
                 $out[$field['key']] = $value === false || $value === null || $value === '' ? ($field['default'] ?? '') : $value;
@@ -146,12 +150,13 @@ class M4pCoreSettings
      * @param array<string, mixed> $section
      * @param array<string, mixed> $input
      *
-     * @return array{refused: string[], changed: string[]}
+     * @return array{refused: string[], changed: string[], errors: array<string, string>}
      */
     public static function saveSection(array $section, array $input): array
     {
         $refused = [];
         $changed = [];
+        $errors = [];
 
         foreach ($section['fields'] ?? [] as $field) {
             $key = (string) $field['key'];
@@ -169,6 +174,15 @@ class M4pCoreSettings
             }
 
             if ($type === 'file') {
+                continue;
+            }
+
+            if ($type === 'breakpoints') {
+                $error = self::saveBreakpoints(is_array($raw) ? $raw : []);
+                if ($error !== '') {
+                    $refused[] = $key;
+                    $errors[$key] = $error;
+                }
                 continue;
             }
 
@@ -217,7 +231,29 @@ class M4pCoreSettings
             }
         }
 
-        return ['refused' => $refused, 'changed' => $changed];
+        return ['refused' => $refused, 'changed' => $changed, 'errors' => $errors];
+    }
+
+    /**
+     * The rows of the screen widths table; a form cut short before the marker after the rows changes nothing.
+     *
+     * @param array<int|string, mixed> $raw
+     *
+     * @return string '' when saved or left alone, otherwise an M4pCoreBreakpoints::ERROR_* code
+     */
+    private static function saveBreakpoints(array $raw): string
+    {
+        if (!isset($raw['_sent'])) {
+            return '';
+        }
+        unset($raw['_sent']);
+        $rows = M4pCoreBreakpoints::normalize($raw);
+        $error = M4pCoreBreakpoints::validate($rows);
+        if ($error === '') {
+            M4pCoreBreakpoints::save($rows);
+        }
+
+        return $error;
     }
 
     /**
