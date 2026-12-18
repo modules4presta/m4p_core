@@ -986,6 +986,178 @@
         <source>Off: until a customer gives an address, prices and taxes are those of the shop country. On: a visitor whose browser is set to another country, for example English (United States), sees the prices of that country, without the shop VAT. The same switch as in International › Localization.</source>
         <target>Wyłączone: dopóki klient nie poda adresu, ceny i podatki są liczone dla kraju sklepu. Włączone: odwiedzający z przeglądarką ustawioną na inny kraj, np. angielski (Stany Zjednoczone), widzi ceny tego kraju, bez VAT sklepu. To samo ustawienie co w Międzynarodowe › Lokalizacja.</target>
       </trans-unit>
+      <trans-unit id="9ac41b6a577daadd588f0fcde0071e8b">
+        <source>Updates</source>
+        <target>Aktualizacje</target>
+      </trans-unit>
+      <trans-unit id="5aca110bd1fe646f659574fbc8f1de3c">
+        <source>The list of versions could not be downloaded. The shop may block outgoing connections; the check repeats tomorrow, or now with "Check now".</source>
+        <target>Nie udało się pobrać listy wersji. Serwer sklepu może blokować połączenia wychodzące. Sprawdzenie powtórzy się jutro albo od razu po kliknięciu „Sprawdź teraz”.</target>
+      </trans-unit>
+      <trans-unit id="06ba6e84f7b5c9a15eb4f0ed3b9d6e85">
+        <source>PHP on this server has no cURL extension, so the shop cannot check for updates. Ask the hosting provider to enable it.</source>
+        <target>PHP na tym serwerze nie ma rozszerzenia cURL, więc sklep nie sprawdzi aktualizacji. Poproś firmę hostingową o jego włączenie.</target>
+      </trans-unit>
+      <trans-unit id="dff3c94f7a79ff31bb04ae85c1ced1c7">
+        <source>PHP on this server has no sodium extension, so the shop cannot verify the list of versions. Ask the hosting provider to enable it.</source>
+        <target>PHP na tym serwerze nie ma rozszerzenia sodium, więc sklep nie zweryfikuje listy wersji. Poproś firmę hostingową o jego włączenie.</target>
+      </trans-unit>
+      <trans-unit id="d22e4e1a4ddfd5107b64a30917d4e0b8">
+        <source>The downloaded list of versions failed the signature or format check and was not used. The page shows the last verified list.</source>
+        <target>Pobrana lista wersji nie przeszła kontroli podpisu albo formatu i nie została użyta. Strona pokazuje ostatnią zweryfikowaną listę.</target>
+      </trans-unit>
+      <trans-unit id="f856a9de721e208a6b9933a779d3383b">
+        <source>Theme and module versions</source>
+        <target>Wersje motywu i modułów</target>
+      </trans-unit>
+      <trans-unit id="c21fbb4854159144ed9c04715fb13b27">
+        <source>Checking for updates is off.</source>
+        <target>Sprawdzanie aktualizacji jest wyłączone.</target>
+      </trans-unit>
+      <trans-unit id="1a912d397a0108c72fbde38567eb8804">
+        <source>No verified list of versions yet. Use "Check now".</source>
+        <target>Nie ma jeszcze zweryfikowanej listy wersji. Kliknij „Sprawdź teraz”.</target>
+      </trans-unit>
+      <trans-unit id="95b79bb2b18253af76e1b0cf3de78e0a">
+        <source>Updates available: %count%. Update m4p_core first, then the other modules, then the theme.</source>
+        <target>Dostępne aktualizacje: %count%. Najpierw zaktualizuj m4p_core, potem pozostałe moduły, na końcu motyw.</target>
+      </trans-unit>
+      <trans-unit id="b4c9ebfebe2480189a7b335d25052956">
+        <source>How to update</source>
+        <target>Jak zaktualizować</target>
+      </trans-unit>
+      <trans-unit id="8e06d717d4b117cfcd88aad1a572f963">
+        <source>The theme and the installed modules are up to date.</source>
+        <target>Motyw i zainstalowane moduły są aktualne.</target>
+      </trans-unit>
+      <trans-unit id="2cb05e4bb7830be982f0922fed86b4cd">
+        <source>Component</source>
+        <target>Składnik</target>
+      </trans-unit>
+      <trans-unit id="98dd43dfae05b11befe1f140e0ec787a">
+        <source>Installed</source>
+        <target>Zainstalowana</target>
+      </trans-unit>
+      <trans-unit id="cd118d21c3b0b4762c6e0063661e6e45">
+        <source>Latest</source>
+        <target>Najnowsza</target>
+      </trans-unit>
+      <trans-unit id="f484570d7cf557020e11ace406901b10">
+        <source>theme</source>
+        <target>motyw</target>
+      </trans-unit>
+      <trans-unit id="7a8d86ceea38d456f4dae9943f117046">
+        <source>update available</source>
+        <target>dostępna aktualizacja</target>
+      </trans-unit>
+      <trans-unit id="a36e0009518b56341f9d60397564a91a">
+        <source>up to date</source>
+        <target>aktualny</target>
+      </trans-unit>
+      <trans-unit id="ba222ded25d957b900c03bef914333cd">
+        <source>not installed</source>
+        <target>niezainstalowany</target>
+      </trans-unit>
+      <trans-unit id="c112bb3542e98308d12d5ecb10a67abc">
+        <source>Changes</source>
+        <target>Zmiany</target>
+      </trans-unit>
+      <trans-unit id="85996af80ca092b4ffa071d4b29d3c80">
+        <source>Download zip</source>
+        <target>Pobierz zip</target>
+      </trans-unit>
+      <trans-unit id="c28717ac861a00588e351439b5164bcf">
+        <source>Last check: %date%</source>
+        <target>Ostatnie sprawdzenie: %date%</target>
+      </trans-unit>
+      <trans-unit id="2c872e677f8b5831f20a66c65e7f8966">
+        <source>Check now</source>
+        <target>Sprawdź teraz</target>
+      </trans-unit>
+      <trans-unit id="c69220175fd32727cf0d68a434133f12">
+        <source>Checking for updates</source>
+        <target>Sprawdzanie aktualizacji</target>
+      </trans-unit>
+      <trans-unit id="184ccd5c7cf2c671a67c07a56d60e0bd">
+        <source>Once a day, when someone opens the back office, the shop downloads the list of versions published with each theme release from GitHub. The request sends nothing about the shop, and the list is used only with a valid signature.</source>
+        <target>Raz dziennie, przy wejściu do panelu, sklep pobiera z GitHuba listę wersji publikowaną z każdym wydaniem motywu. Zapytanie nie przesyła żadnych danych sklepu, a lista jest używana tylko z poprawnym podpisem.</target>
+      </trans-unit>
+      <trans-unit id="eb1b4bb3667dd670210c7822badc2f1d">
+        <source>Check for updates</source>
+        <target>Sprawdzaj aktualizacje</target>
+      </trans-unit>
+      <trans-unit id="387df4a4896d80975abf77fda8b85ba3">
+        <source>M4P updates available: %names%.</source>
+        <target>Dostępne aktualizacje M4P: %names%.</target>
+      </trans-unit>
+      <trans-unit id="9e7ae3227b2a970f8ba8201fea0cf009">
+        <source>See versions</source>
+        <target>Zobacz wersje</target>
+      </trans-unit>
+      <trans-unit id="53f9fe2bb62f643a6b3cb0a61a24bf9f">
+        <source>Add a width</source>
+        <target>Dodaj szerokość</target>
+      </trans-unit>
+      <trans-unit id="181900dad960beccb34f53c4e0ff4647">
+        <source>Computer</source>
+        <target>Komputer</target>
+      </trans-unit>
+      <trans-unit id="f2a6c498fb90ee345d997f888fce3b18">
+        <source>Delete</source>
+        <target>Usuń</target>
+      </trans-unit>
+      <trans-unit id="7d8e81684a96d8454688343193fbbfae">
+        <source>Enter every width as a whole number of pixels from 0 to 3840.</source>
+        <target>Wpisz każdą szerokość jako liczbę całkowitą pikseli od 0 do 3840.</target>
+      </trans-unit>
+      <trans-unit id="e03cab6a1ae4dd178f94b9aae8fad588">
+        <source>From 2 to 6 widths, each with its own name of up to 32 characters and a different starting width. The list is the same for every shop.</source>
+        <target>Od 2 do 6 szerokości, każda z własną nazwą do 32 znaków i inną szerokością początkową. Lista jest wspólna dla wszystkich sklepów.</target>
+      </trans-unit>
+      <trans-unit id="4a9823769c240eb7dbd46fa14943d83c">
+        <source>From width</source>
+        <target>Od szerokości</target>
+      </trans-unit>
+      <trans-unit id="3ba0bb32604a880d4de568bb34bd962e">
+        <source>Give every width a name of up to 32 characters, without the characters &lt; &gt; = { }.</source>
+        <target>Nadaj każdej szerokości nazwę do 32 znaków, bez znaków &lt; &gt; = { }.</target>
+      </trans-unit>
+      <trans-unit id="6f4f0cd1d22674e80a9d998dee07ee37">
+        <source>Keep from 2 to 6 widths.</source>
+        <target>Zostaw od 2 do 6 szerokości.</target>
+      </trans-unit>
+      <trans-unit id="181449aec33190bf3dea5de54ac04060">
+        <source>M4P modules set things such as the position of their buttons by these widths. The first one starts at 0.</source>
+        <target>Moduły M4P ustawiają według tych szerokości np. położenie przycisków. Pierwsza zaczyna się od 0.</target>
+      </trans-unit>
+      <trans-unit id="49ee3087348e8d44e1feda1917443987">
+        <source>Name</source>
+        <target>Nazwa</target>
+      </trans-unit>
+      <trans-unit id="7a004ccaf00da40038882575edd3a00c">
+        <source>Nothing in this list was saved.</source>
+        <target>Lista nie została zapisana.</target>
+      </trans-unit>
+      <trans-unit id="cd05eaf41b257fe34cef783d333155b2">
+        <source>Screen widths</source>
+        <target>Szerokości ekranu</target>
+      </trans-unit>
+      <trans-unit id="36384a9ea3ec791e6bd4ab6b36f2ff2a">
+        <source>Tablet</source>
+        <target>Tablet</target>
+      </trans-unit>
+      <trans-unit id="31da6031f14dbe66bc18c19ea6f924ac">
+        <source>The first width has to start at 0 px.</source>
+        <target>Pierwsza szerokość musi zaczynać się od 0 px.</target>
+      </trans-unit>
+      <trans-unit id="2771d70a1322fbcd1f21e5cbb9dff0b0">
+        <source>Two widths start at the same number of pixels – change one of them.</source>
+        <target>Dwie szerokości zaczynają się od tej samej liczby pikseli – zmień jedną z nich.</target>
+      </trans-unit>
+      <trans-unit id="3b7d6eca96380a137f5ae5e2b96b49b0">
+        <source>Widths</source>
+        <target>Szerokości</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

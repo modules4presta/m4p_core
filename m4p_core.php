@@ -44,12 +44,21 @@ require_once __DIR__ . '/classes/M4pCoreMethodIcons.php';
 require_once __DIR__ . '/classes/M4pCoreCheckoutCountry.php';
 require_once __DIR__ . '/classes/M4pCoreSeed.php';
 require_once __DIR__ . '/classes/M4pCoreCheckoutAddress.php';
+require_once __DIR__ . '/classes/M4pCoreUpdates.php';
+require_once __DIR__ . '/classes/M4pCoreBreakpoints.php';
 
 class M4p_Core extends Module
 {
     public const TAB_PARENT = 'AdminM4pCore';
     public const TAB_DASHBOARD = 'AdminM4pCoreDashboard';
     public const TAB_SETTINGS = 'AdminM4pCoreSettings';
+    public const TAB_UPDATES = 'AdminM4pCoreUpdates';
+
+    /** The notice about new versions above the pages of the back office. */
+    public const UPDATE_HOOKS = ['displayAdminAfterHeader', 'actionAdminControllerSetMedia'];
+
+    /** Back office pages that show the notice: the dashboard, the module list and the pages of M4P. */
+    private const UPDATE_NOTICE_PAGES = ['AdminDashboard', 'AdminModulesSf', 'AdminModulesManage', 'AdminModules', 'AdminM4pCoreDashboard', 'AdminM4pCoreSettings'];
 
     /** The hook other modules use to add their own section of settings. */
     public const HOOK_SECTIONS = 'actionM4pCoreSections';
@@ -76,7 +85,7 @@ class M4p_Core extends Module
     {
         $this->name = 'm4p_core';
         $this->tab = 'administration';
-        $this->version = '1.33.0';
+        $this->version = '1.35.0';
         $this->author = 'Modules4Presta';
         $this->need_instance = 0;
         $this->ps_versions_compliancy = ['min' => '1.7.6.0', 'max' => _PS_VERSION_];
@@ -97,11 +106,13 @@ class M4p_Core extends Module
         $this->extendTimeLimit();
 
         if (!parent::install() || !$this->installHook() || !$this->installTabs() || !$this->installFront()
-            || !$this->registerHook(self::IMAGE_HOOKS) || !$this->registerHook(self::MAIL_HOOKS)) {
+            || !$this->registerHook(self::IMAGE_HOOKS) || !$this->registerHook(self::MAIL_HOOKS)
+            || !$this->registerHook(self::UPDATE_HOOKS)) {
             return false;
         }
 
         Configuration::updateGlobalValue(M4pCoreSettings::SCHEMA_KEY, M4pCoreSettings::SCHEMA);
+        M4pCoreBreakpoints::install();
         M4pCoreSeed::run();
 
         return true;
@@ -122,8 +133,8 @@ class M4p_Core extends Module
     }
 
     /**
-     * Removes the pages and the marker other modules read, and leaves the stored
-     * values alone: they belong to the shop, and a module reinstalled later finds
+     * Removes the pages, the marker and the screen widths other modules read, and leaves the
+     * other stored values alone: they belong to the shop, and a module reinstalled later finds
      * them where they were.
      *
      * @return bool
@@ -137,6 +148,10 @@ class M4p_Core extends Module
         $this->uninstallTabs();
         $this->uninstallHook();
         Configuration::deleteByName(M4pCoreSettings::SCHEMA_KEY);
+        M4pCoreBreakpoints::uninstall();
+        foreach (M4pCoreUpdates::configKeys() as $key) {
+            Configuration::deleteByName($key);
+        }
 
         return true;
     }
@@ -484,6 +499,7 @@ class M4p_Core extends Module
             self::TAB_PARENT => ['M4P', 0, 'extension'],
             self::TAB_DASHBOARD => [$this->trans('Overview', [], 'Modules.M4pcore.Admin'), self::TAB_PARENT, 'dashboard'],
             self::TAB_SETTINGS => [$this->trans('Shared settings', [], 'Modules.M4pcore.Admin'), self::TAB_PARENT, 'settings'],
+            self::TAB_UPDATES => [$this->trans('Updates', [], 'Modules.M4pcore.Admin'), self::TAB_PARENT, 'update'],
         ];
 
         foreach ($pages as $className => $page) {
@@ -507,9 +523,36 @@ class M4p_Core extends Module
             if (!$tab->add()) {
                 return false;
             }
+
+            if ($parent !== 0) {
+                $this->grantLikeParent($className, $parent);
+            }
         }
 
         return true;
+    }
+
+    /**
+     * PrestaShop gives a new page to the SuperAdmin profile only; a page added later by an upgrade also reaches
+     * the profiles that already open the M4P menu.
+     */
+    private function grantLikeParent(string $className, string $parentClassName): void
+    {
+        $prefix = _DB_PREFIX_;
+        $role = static function (string $class, string $action): string {
+            return pSQL('ROLE_MOD_TAB_' . strtoupper($class) . '_' . $action);
+        };
+
+        foreach (['CREATE', 'READ', 'UPDATE', 'DELETE'] as $action) {
+            Db::getInstance()->execute(
+                'INSERT IGNORE INTO `' . $prefix . 'access` (`id_profile`, `id_authorization_role`)
+                 SELECT a.`id_profile`, child.`id_authorization_role`
+                 FROM `' . $prefix . 'access` a
+                 JOIN `' . $prefix . 'authorization_role` parent ON parent.`id_authorization_role` = a.`id_authorization_role`
+                 JOIN `' . $prefix . 'authorization_role` child ON child.`slug` = "' . $role($className, $action) . '"
+                 WHERE parent.`slug` = "' . $role($parentClassName, $action) . '"'
+            );
+        }
     }
 
     /**
@@ -517,7 +560,7 @@ class M4p_Core extends Module
      */
     public function uninstallTabs(): bool
     {
-        foreach ([self::TAB_SETTINGS, self::TAB_DASHBOARD, self::TAB_PARENT] as $className) {
+        foreach ([self::TAB_UPDATES, self::TAB_SETTINGS, self::TAB_DASHBOARD, self::TAB_PARENT] as $className) {
             $idTab = (int) Tab::getIdFromClassName($className);
             if ($idTab === 0) {
                 continue;
@@ -536,7 +579,7 @@ class M4p_Core extends Module
         $output = '';
 
         if (Tools::isSubmit('m4p_core_repair')) {
-            $done = $this->installHook() && $this->installTabs() && $this->installFront();
+            $done = $this->installHook() && $this->installTabs() && $this->installFront() && $this->registerHook(self::UPDATE_HOOKS);
             Configuration::updateGlobalValue(M4pCoreSettings::SCHEMA_KEY, M4pCoreSettings::SCHEMA);
             $output .= $done
                 ? $this->displayConfirmation($this->trans('The pages are in place.', [], 'Modules.M4pcore.Admin'))
@@ -577,5 +620,79 @@ class M4p_Core extends Module
     public function trans($id, array $parameters = [], $domain = null, $locale = null): string
     {
         return parent::trans($id, $parameters, $domain, $locale);
+    }
+
+    /** Pages built with Symfony show the notice through this hook. */
+    public function hookDisplayAdminAfterHeader(): string
+    {
+        $notice = $this->updateNotice();
+        if ($notice === null) {
+            return '';
+        }
+
+        $this->context->smarty->assign([
+            'm4p_update_names' => $notice['names'],
+            'm4p_update_link' => $notice['link'],
+        ]);
+
+        return $this->display(__FILE__, 'views/templates/admin/update-notice.tpl');
+    }
+
+    /** Legacy pages skip displayAdminAfterHeader on PrestaShop 9, so the notice goes to the page messages. */
+    public function hookActionAdminControllerSetMedia(): void
+    {
+        $controller = $this->context->controller;
+        if (!$controller instanceof AdminController || !property_exists($controller, 'informations')) {
+            return;
+        }
+
+        $notice = $this->updateNotice();
+        if ($notice === null) {
+            return;
+        }
+
+        $controller->informations[] = Tools::htmlentitiesUTF8(
+            $this->trans('M4P updates available: %names%.', ['%names%' => $notice['names']], 'Modules.M4pcore.Admin')
+        ) . ' <a href="' . Tools::htmlentitiesUTF8($notice['link']) . '">'
+            . Tools::htmlentitiesUTF8($this->trans('See versions', [], 'Modules.M4pcore.Admin')) . '</a>';
+    }
+
+    /**
+     * The names of the pending updates and the link to the Updates page, once per request, on the dashboard, the
+     * module pages and the M4P pages; the daily check runs here too, so the shop learns about a release without
+     * anyone opening the Updates page.
+     *
+     * @return array{names: string, link: string}|null
+     */
+    private function updateNotice(): ?array
+    {
+        static $shown = false;
+        if ($shown) {
+            return null;
+        }
+
+        $controller = $this->context->controller;
+        $page = is_object($controller) && isset($controller->controller_name) ? (string) $controller->controller_name : (string) Tools::getValue('controller');
+        if (!in_array($page, self::UPDATE_NOTICE_PAGES, true) || !M4pCoreUpdates::enabled()) {
+            return null;
+        }
+
+        if (!$this->context->employee || !$this->context->employee->can('view', self::TAB_UPDATES)) {
+            return null;
+        }
+
+        M4pCoreUpdates::refresh();
+
+        $pending = M4pCoreUpdates::pending();
+        if ($pending === []) {
+            return null;
+        }
+
+        $shown = true;
+
+        return [
+            'names' => implode(', ', array_column($pending, 'name')),
+            'link' => $this->context->link->getAdminLink(self::TAB_UPDATES),
+        ];
     }
 }

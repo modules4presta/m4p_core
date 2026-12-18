@@ -36,7 +36,7 @@
       {foreach from=$m4p_section.fields item=field}
         {assign var=value value=$m4p_values[$field.key]}
         <div class="form-group{if $field.key|in_array:$m4p_refused} has-error{/if}">
-          {if $field.type == 'switch' || $field.type == 'days' || $field.type == 'week'}
+          {if $field.type == 'switch' || $field.type == 'days' || $field.type == 'week' || $field.type == 'breakpoints'}
             <span class="control-label">{$field.label|escape:'html':'UTF-8'}</span>
           {else}
             <label for="f-{$field.key|escape:'html':'UTF-8'}">{$field.label|escape:'html':'UTF-8'}</label>
@@ -58,6 +58,59 @@
                     placeholder="{l s='Closed' d='Modules.M4pcore.Admin'}"{if !$m4p_can_edit} readonly{/if}>
                 </label>
               {/foreach}
+            </div>
+          {elseif $field.type == 'breakpoints'}
+            {capture name=m4p_bp_row}
+              <tr data-m4p-bp-row>
+                <td>
+                  <input type="hidden" name="{$field.key|escape:'html':'UTF-8'}[__ROW__][key]" value="">
+                  <input type="text" class="form-control" name="{$field.key|escape:'html':'UTF-8'}[__ROW__][label]" value="" maxlength="32"
+                    aria-label="{l s='Name' d='Modules.M4pcore.Admin'}">
+                </td>
+                <td>
+                  <div class="input-group m4p-core-bp__width">
+                    <input type="number" class="form-control" name="{$field.key|escape:'html':'UTF-8'}[__ROW__][min]" value="" min="0" max="3840"
+                      aria-label="{l s='From width' d='Modules.M4pcore.Admin'}">
+                    <span class="input-group-addon">px</span>
+                  </div>
+                </td>
+                <td class="text-right"><button type="button" class="btn btn-default" data-m4p-bp-remove>{l s='Delete' d='Modules.M4pcore.Admin'}</button></td>
+              </tr>
+            {/capture}
+            <div class="m4p-core-bp" data-m4p-bp data-max="{$m4p_breakpoints_max|intval}">
+              <table class="table m4p-core-bp__table">
+                <thead>
+                  <tr>
+                    <th>{l s='Name' d='Modules.M4pcore.Admin'}</th>
+                    <th>{l s='From width' d='Modules.M4pcore.Admin'}</th>
+                    <th><span class="sr-only">{l s='Delete' d='Modules.M4pcore.Admin'}</span></th>
+                  </tr>
+                </thead>
+                <tbody data-m4p-bp-rows>
+                  {foreach from=$value key=rowIndex item=row}
+                    <tr data-m4p-bp-row>
+                      <td>
+                        <input type="hidden" name="{$field.key|escape:'html':'UTF-8'}[{$rowIndex|escape:'html':'UTF-8'}][key]" value="{$row.key|default:''|escape:'html':'UTF-8'}">
+                        <input type="text" class="form-control" name="{$field.key|escape:'html':'UTF-8'}[{$rowIndex|escape:'html':'UTF-8'}][label]"
+                          value="{$row.label|default:''|escape:'html':'UTF-8'}" maxlength="32" aria-label="{l s='Name' d='Modules.M4pcore.Admin'}"{if !$m4p_can_edit} readonly{/if}>
+                      </td>
+                      <td>
+                        <div class="input-group m4p-core-bp__width">
+                          <input type="number" class="form-control" name="{$field.key|escape:'html':'UTF-8'}[{$rowIndex|escape:'html':'UTF-8'}][min]"
+                            value="{$row.min|default:''|escape:'html':'UTF-8'}" min="0" max="3840" aria-label="{l s='From width' d='Modules.M4pcore.Admin'}"{if !$m4p_can_edit} readonly{/if}>
+                          <span class="input-group-addon">px</span>
+                        </div>
+                      </td>
+                      <td class="text-right">{if $m4p_can_edit}<button type="button" class="btn btn-default" data-m4p-bp-remove>{l s='Delete' d='Modules.M4pcore.Admin'}</button>{/if}</td>
+                    </tr>
+                  {/foreach}
+                </tbody>
+              </table>
+              <input type="hidden" name="{$field.key|escape:'html':'UTF-8'}[_sent]" value="1">
+              {if $m4p_can_edit}
+                <template data-m4p-bp-template>{$smarty.capture.m4p_bp_row nofilter}</template>
+                <button type="button" class="btn btn-default" data-m4p-bp-add>{l s='Add a width' d='Modules.M4pcore.Admin'}</button>
+              {/if}
             </div>
           {elseif $field.type == 'days'}
             <div>
@@ -126,7 +179,9 @@
               {if isset($field.max)} max="{$field.max|intval}"{/if}{if !$m4p_can_edit} readonly{/if}>
           {/if}
 
-          {if $field.key|in_array:$m4p_refused}
+          {if isset($m4p_field_errors[$field.key])}
+            <p class="help-block">{$m4p_field_errors[$field.key]|escape:'html':'UTF-8'} {l s='Nothing in this list was saved.' d='Modules.M4pcore.Admin'}</p>
+          {elseif $field.key|in_array:$m4p_refused}
             <p class="help-block">{l s='This value does not fit the field, so the previous one was kept.' d='Modules.M4pcore.Admin'}</p>
           {/if}
           {if isset($field.hint)}<p class="help-block">{$field.hint|escape:'html':'UTF-8'}</p>{/if}

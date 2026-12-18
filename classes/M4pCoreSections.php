@@ -113,6 +113,20 @@ class M4pCoreSections
                         'hint' => $module->trans('Empty: the shop e-mail.', [], 'Modules.M4pcore.Admin')],
                 ],
             ],
+            'breakpoints' => [
+                'title' => $module->trans('Screen widths', [], 'Modules.M4pcore.Admin'),
+                'description' => $module->trans(
+                    'M4P modules set things such as the position of their buttons by these widths. The first one starts at 0.',
+                    [],
+                    'Modules.M4pcore.Admin'
+                ),
+                'icon' => 'icon-desktop',
+                'owner' => 'm4p_core',
+                'fields' => [
+                    ['key' => 'BREAKPOINTS', 'label' => $module->trans('Widths', [], 'Modules.M4pcore.Admin'), 'type' => 'breakpoints',
+                        'hint' => $module->trans('From 2 to 6 widths, each with its own name of up to 32 characters and a different starting width. The list is the same for every shop.', [], 'Modules.M4pcore.Admin')],
+                ],
+            ],
             'footer' => [
                 'title' => $module->trans('Footer', [], 'Modules.M4pcore.Admin'),
                 'description' => $module->trans(
@@ -539,7 +553,7 @@ class M4pCoreSections
      */
     private static function clean(array $sections): array
     {
-        $types = ['text', 'textarea', 'email', 'tel', 'url', 'number', 'switch', 'select', 'color', 'css', 'file', 'time', 'days', 'week'];
+        $types = ['text', 'textarea', 'email', 'tel', 'url', 'number', 'switch', 'select', 'color', 'css', 'file', 'time', 'days', 'week', 'breakpoints'];
         $out = [];
 
         foreach ($sections as $id => $section) {
